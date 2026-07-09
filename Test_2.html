@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISePOS — Pakistan's Leading Point of Sale Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#FF4D00',600:'#ea580c',700:'#c2410c' },
+                        dark: { 950:'#050505',900:'#0a0a0a',800:'#141414',700:'#1c1c1c',600:'#252525',500:'#2e2e2e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{font-family:'Inter',sans-serif}
+
+        /* === ANIMATIONS === */
+        @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes slideLeft{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes slideRight{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+        @keyframes pulse-ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(255,77,0,.15)}50%{box-shadow:0 0 40px rgba(255,77,0,.3)}}
+        @keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes count-fade{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+        @keyframes orb-move{0%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-50px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+
+        .anim-fade-up{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) forwards;opacity:0}
+        .anim-slide-left{animation:slideLeft .8s cubic-bezier(.16,1,.3,1) forwards;opacity:0}
+        .anim-slide-right{animation:slideRight .8s cubic-bezier(.16,1,.3,1) forwards;opacity:0}
+        .anim-fade{animation:fadeIn .6s ease forwards;opacity:0}
+        .anim-float{animation:float 6s ease-in-out infinite}
+        .anim-glow{animation:glow 3s ease-in-out infinite}
+        .anim-marquee{animation:marquee 35s linear infinite}
+        .anim-orb{animation:orb-move 15s ease-in-out infinite}
+        .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}.d6{animation-delay:.6s}.d7{animation-delay:.7s}
+
+        /* === HERO GRADIENT BG === */
+        .hero-bg{
+            background: linear-gradient(135deg, #0a0a0a 0%, #141414 30%, #1a1008 60%, #0a0a0a 100%);
+            position:relative;overflow:hidden;
+        }
+        .hero-bg::before{
+            content:'';position:absolute;top:-30%;right:-20%;width:800px;height:800px;
+            background:radial-gradient(circle,rgba(255,77,0,.12) 0%,transparent 60%);
+            pointer-events:none;
+        }
+        .hero-bg::after{
+            content:'';position:absolute;bottom:-40%;left:-15%;width:700px;height:700px;
+            background:radial-gradient(circle,rgba(255,140,50,.06) 0%,transparent 60%);
+            pointer-events:none;
+        }
+
+        /* === GLASS CARD === */
+        .glass{background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08)}
+        .glass-light{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5)}
+
+        /* === VIDEO PLAY BTN === */
+        .play-btn{position:relative}
+        .play-btn::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,77,0,.3);animation:pulse-ring 2.5s ease-out infinite}
+        .play-btn::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,77,0,.15);animation:pulse-ring 2.5s ease-out infinite .5s}
+
+        /* === FEATURE CARD HOVER === */
+        .feat-card{transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .feat-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px -15px rgba(0,0,0,.1)}
+        .feat-card:hover .feat-icon{background:#FF4D00;color:#fff;transform:scale(1.1) rotate(-5deg)}
+        .feat-icon{transition:all .4s cubic-bezier(.16,1,.3,1)}
+
+        /* === INTEGRATION CARD === */
+        .int-card{transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .int-card:hover{border-color:rgba(255,77,0,.4);background:rgba(255,77,0,.06);transform:translateY(-4px)}
+
+        /* === PRICING === */
+        .price-card{transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .price-card:hover{transform:translateY(-10px);box-shadow:0 30px 60px -20px rgba(0,0,0,.15)}
+        .price-pop{position:relative;border:2px solid #FF4D00}
+        .price-pop::before{content:'MOST POPULAR';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#FF4D00,#ff7a33);color:#fff;font-size:10px;font-weight:700;padding:4px 16px;border-radius:20px;letter-spacing:1px}
+
+        /* === FAQ === */
+        .faq-ans{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1),padding .3s ease}
+        .faq-ans.open{max-height:300px;padding-top:14px;padding-bottom:6px}
+        .faq-chev{transition:transform .3s ease}
+        .faq-chev.open{transform:rotate(180deg)}
+
+        /* === BLOG === */
+        .blog-card:hover .blog-img{transform:scale(1.08)}
+        .blog-img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+
+        /* === TESTIMONIAL === */
+        .test-card{transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .test-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px -15px rgba(0,0,0,.08)}
+
+        /* === NAV === */
+        .nav-link{position:relative}
+        .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#FF4D00;transition:width .3s ease;border-radius:1px}
+        .nav-link:hover::after{width:100%}
+
+        /* === OBSERVE === */
+        .obs{opacity:0;transform:translateY(35px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+        .obs.visible{opacity:1;transform:translateY(0)}
+
+        /* === SECTION DIVIDER GRADIENT === */
+        .grad-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,77,0,.2),transparent)}
+
+        /* === MOBILE MENU === */
+        .mob-menu{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+        .mob-menu.open{max-height:450px}
+
+        /* === TOAST === */
+        .toast{position:fixed;bottom:30px;right:30px;background:#1c1c1c;color:#fff;padding:16px 24px;border-radius:14px;font-size:14px;font-weight:500;z-index:9999;transform:translateY(120px);opacity:0;transition:all .5s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+        .toast.show{transform:translateY(0);opacity:1}
+
+        /* === SCROLLBAR === */
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:#f5f5f5}
+        ::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+        ::-webkit-scrollbar-thumb:hover{background:#aaa}
+
+        /* === CUSTOM GRADIENT TEXT === */
+        .grad-text{background:linear-gradient(135deg,#FF4D00,#ff8c42,#FF4D00);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradient-shift 4s ease infinite}
+
+        /* === DASHBOARD MOCKUP ENHANCED === */
+        .dash-frame{border-radius:16px;overflow:hidden;box-shadow:0 50px 100px -25px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.05)}
+        .dash-sidebar-item{transition:all .2s ease}
+        .dash-sidebar-item:hover{background:rgba(255,255,255,.08)}
+        .dash-sidebar-item.active{background:rgba(255,77,0,.15);color:#FF4D00}
+    </style>
+</head>
+<body class="bg-white text-neutral-900 antialiased overflow-x-hidden">
+
+<!-- Toast -->
+<div id="toast" class="toast"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i><span id="toast-msg"></span></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="flex items-center justify-between h-18 lg:h-20">
+            <a href="#" class="flex items-center gap-2.5 relative z-10">
+                <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-orange-400 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i data-lucide="monitor-point-of-sale" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight">CISePOS</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-7">
+                <a href="#features" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Features</a>
+                <a href="#solutions" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Solutions</a>
+                <a href="#integrations" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Integrations</a>
+                <a href="#pricing" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Pricing</a>
+                <a href="#testimonials" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Reviews</a>
+                <a href="#blog" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Blog</a>
+                <a href="#contact" class="nav-link text-[13px] font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Contact</a>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-3">
+                <a href="#" class="text-[13px] font-medium text-neutral-500 hover:text-neutral-900 px-4 py-2 transition-colors">Log In</a>
+                <a href="#contact" class="text-[13px] font-semibold text-white bg-gradient-to-r from-brand-500 to-orange-500 hover:from-brand-600 hover:to-orange-600 px-5 py-2.5 rounded-xl transition-all hover:shadow-lg hover:shadow-brand-500/25 hover:-translate-y-0.5">Start Free Trial</a>
+            </div>
+
+            <button id="mob-toggle" class="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center rounded-xl hover:bg-neutral-100 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5" id="mob-icon"></i>
+            </button>
+        </div>
+        <div id="mob-menu" class="mob-menu lg:hidden">
+            <div class="py-5 space-y-1 border-t border-neutral-100">
+                <a href="#features" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Features</a>
+                <a href="#solutions" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Solutions</a>
+                <a href="#integrations" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Integrations</a>
+                <a href="#pricing" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Pricing</a>
+                <a href="#testimonials" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Reviews</a>
+                <a href="#blog" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Blog</a>
+                <a href="#contact" class="mob-link block px-4 py-2.5 text-sm font-medium text-neutral-600 hover:bg-neutral-50 rounded-xl transition-colors">Contact</a>
+                <div class="pt-4 px-4 flex gap-3">
+                    <a href="#" class="flex-1 text-center text-sm font-medium border border-neutral-200 py-2.5 rounded-xl">Log In</a>
+                    <a href="#" class="flex-1 text-center text-sm font-semibold text-white bg-gradient-to-r from-brand-500 to-orange-500 py-2.5 rounded-xl">Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero-bg min-h-screen flex items-center pt-20 pb-16 lg:pb-0 relative">
+    <!-- Animated orbs -->
+    <div class="absolute top-1/4 right-1/4 w-3 h-3 bg-brand-500/30 rounded-full anim-orb"></div>
+    <div class="absolute bottom-1/3 left-1/5 w-2 h-2 bg-orange-400/20 rounded-full anim-orb" style="animation-delay:-5s"></div>
+    <div class="absolute top-1/2 left-1/2 w-4 h-4 bg-brand-500/10 rounded-full anim-orb" style="animation-delay:-10s"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 w-full relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            <!-- Left -->
+            <div class="lg:col-span-6 xl:col-span-5">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-7 anim-fade-up">
+                    <span class="w-2 h-2 bg-brand-500 rounded-full relative"><span class="absolute inset-0 bg-brand-500 rounded-full animate-ping"></span></span>
+                    <span class="text-xs font-semibold text-orange-300 tracking-wide">PAKISTAN'S #1 POS SOFTWARE</span>
+                </div>
+
+                <h1 class="font-display text-[2.75rem] sm:text-6xl lg:text-[3.75rem] xl:text-[4.25rem] font-black leading-[.95] tracking-tight text-white mb-6 anim-fade-up d1">
+                    Pakistan's Leading<br>
+                    <span class="grad-text">Point Of Sale</span><br>
+                    Software
+                </h1>
+
+                <p class="text-base lg:text-lg text-neutral-400 leading-relaxed mb-9 max-w-lg anim-fade-up d2">
+                    Manage inventory, process payments, generate FBR-compliant invoices, and grow your business — all from one powerful dashboard.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3.5 mb-11 anim-fade-up d3">
+                    <a href="#contact" class="group inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-500 to-orange-500 hover:from-brand-600 hover:to-orange-600 text-white font-semibold px-7 py-4 rounded-2xl transition-all hover:shadow-2xl hover:shadow-brand-500/30 hover:-translate-y-0.5 text-sm">
+                        Start 14-Day Free Trial
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <button onclick="openVideo()" class="group inline-flex items-center justify-center gap-2.5 glass hover:bg-white/10 text-white font-medium px-7 py-4 rounded-2xl transition-all text-sm">
+                        <span class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                            <i data-lucide="play" class="w-3.5 h-3.5 text-white ml-0.5" fill="white"></i>
+                        </span>
+                        Watch Demo
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-5 anim-fade-up d4">
+                    <div class="flex -space-x-2">
+                        <img src="https://picsum.photos/seed/p1/40/40.jpg" class="w-9 h-9 rounded-full border-2 border-dark-900 object-cover">
+                        <img src="https://picsum.photos/seed/p2/40/40.jpg" class="w-9 h-9 rounded-full border-2 border-dark-900 object-cover">
+                        <img src="https://picsum.photos/seed/p3/40/40.jpg" class="w-9 h-9 rounded-full border-2 border-dark-900 object-cover">
+                        <img src="https://picsum.photos/seed/p4/40/40.jpg" class="w-9 h-9 rounded-full border-2 border-dark-900 object-cover">
+                        <div class="w-9 h-9 rounded-full border-2 border-dark-900 bg-gradient-to-br from-brand-500 to-orange-400 flex items-center justify-center text-[10px] font-bold text-white">+5K</div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-0.5 mb-0.5">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+                        </div>
+                        <p class="text-[11px] text-neutral-500">5,000+ businesses trust us</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Video Funnel + Device Mockup -->
+            <div class="lg:col-span-6 xl:col-span-7 relative anim-slide-left d2">
+                <!-- Main Video Card -->
+                <div class="relative rounded-3xl overflow-hidden anim-glow">
+                    <div class="relative aspect-[16/10] bg-dark-800 cursor-pointer group" onclick="openVideo()">
+                        <img src="https://picsum.photos/seed/posdashhero/900/560.jpg" class="w-full h-full object-cover opacity-70 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700" alt="CISePOS Dashboard">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-dark-900/20 to-transparent"></div>
+                        
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-20 h-20 lg:w-24 lg:h-24 bg-gradient-to-br from-brand-500 to-orange-500 rounded-full flex items-center justify-center cursor-pointer group-hover:scale-110 transition-transform duration-500 shadow-2xl shadow-brand-500/40">
+                                <i data-lucide="play" class="w-8 h-8 lg:w-9 lg:h-9 text-white ml-1" fill="white"></i>
+                            </div>
+                        </div>
+
+                        <!-- Top Badge -->
+                        <div class="absolute top-5 left-5 glass rounded-full px-4 py-2 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                            <span class="text-[11px] font-semibold text-white">Live Dashboard Preview</span>
+                        </div>
+
+                        <!-- Duration -->
+                        <div class="absolute bottom-5 right-5 bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg">
+                            3:24
+                        </div>
+
+                        <!-- Bottom Gradient Text -->
+                        <div class="absolute bottom-5 left-5 right-20">
+                            <p class="text-white font-display font-bold text-sm lg:text-base">CISePOS — Complete Walkthrough</p>
+                            <p class="text-neutral-400 text-xs mt-0.5">From setup to first sale in under 5 minutes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Stat Cards -->
+                <div class="absolute -left-4 lg:-left-8 top-1/4 glass rounded-2xl p-4 anim-float hidden sm:block">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-gradient-to-br from-green-500/20 to-green-400/10 rounded-xl flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-green-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-500 font-medium">TODAY'S SALES</p>
+                            <p class="text-base font-bold text-white font-display">Rs. 284,500</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -right-3 lg:-right-6 bottom-1/4 glass rounded-2xl p-4 anim-float hidden sm:block" style="animation-delay:2s">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-gradient-to-br from-blue-500/20 to-blue-400/10 rounded-xl flex items-center justify-center">
+                            <i data-lucide="receipt" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-500 font-medium">INVOICES TODAY</p>
+                            <p class="text-base font-bold text-white font-display">147 Filed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-4 right-1/4 glass rounded-2xl p-3 anim-float hidden lg:block" style="animation-delay:3.5s">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 bg-gradient-to-br from-brand-500/20 to-orange-400/10 rounded-lg flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-neutral-500 font-medium">FBR STATUS</p>
+                            <p class="text-xs font-bold text-green-400">100% Compliant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom gradient fade -->
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
+</section>
+
+<!-- ===================== STATS BAR ===================== -->
+<section class="relative -mt-1 z-10">
+    <div class="max-w-5xl mx-auto px-5 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl shadow-neutral-900/8 border border-neutral-100 px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="text-center">
+                <p class="font-display text-2xl lg:text-3xl font-extrabold text-neutral-900">5,000<span class="text-brand-500">+</span></p>
+                <p class="text-xs text-neutral-400 mt-1 font-medium">Active Businesses</p>
+            </div>
+            <div class="text-center border-l border-neutral-100">
+                <p class="font-display text-2xl lg:text-3xl font-extrabold text-neutral-900">12M<span class="text-brand-500">+</span></p>
+                <p class="text-xs text-neutral-400 mt-1 font-medium">Transactions Processed</p>
+            </div>
+            <div class="text-center border-l border-neutral-100">
+                <p class="font-display text-2xl lg:text-3xl font-extrabold text-neutral-900">50<span class="text-brand-500">+</span></p>
+                <p class="text-xs text-neutral-400 mt-1 font-medium">Cities in Pakistan</p>
+            </div>
+            <div class="text-center border-l border-neutral-100">
+                <p class="font-display text-2xl lg:text-3xl font-extrabold text-neutral-900">4.8<span class="text-brand-500">/5</span></p>
+                <p class="text-xs text-neutral-400 mt-1 font-medium">Average Rating</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TRUSTED BY ===================== -->
+<section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <p class="text-center text-[11px] font-bold uppercase tracking-[.2em] text-neutral-300 mb-10">Trusted by Pakistan's leading brands</p>
+        <div class="overflow-hidden relative">
+            <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10"></div>
+            <div class="flex anim-marquee items-center gap-14 whitespace-nowrap">
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">JazzCash</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">EasyPaisa</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Foodpanda</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Daraz</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">HBL</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Bank Alfalah</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Telenor</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">UBL</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">JazzCash</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">EasyPaisa</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Foodpanda</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Daraz</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">HBL</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Bank Alfalah</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">Telenor</span>
+                <span class="text-2xl font-display font-extrabold text-neutral-200 select-none">UBL</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="grad-divider max-w-7xl mx-auto"></div>
+
+<!-- ===================== FEATURES ===================== -->
+<section id="features" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 obs">
+            <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i>Core Features
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">Everything You Need to<br><span class="grad-text">Run Your Business</span></h2>
+            <p class="text-neutral-500 leading-relaxed">From ring-up to reporting, CISePOS covers every aspect of your daily operations with powerful, easy-to-use tools.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="feat-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="feat-icon w-14 h-14 bg-brand-50 text-brand-500 rounded-2xl flex items-center justify-center mb-6">
+                    <i data-lucide="monitor-point-of-sale" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold mb-2.5">Point of Sale Terminal</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Fast, intuitive checkout with cash, card, and digital payments. Barcode scanning support built-in.</p>
+            </div>
+            <div class="feat-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="feat-icon w-14 h-14 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mb-6">
+                    <i data-lucide="package" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold mb-2.5">Inventory Management</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Track stock in real-time, low-stock alerts, variant management, and purchase order automation.</p>
+            </div>
+            <div class="feat-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="feat-icon w-14 h-14 bg-green-50 text-green-500 rounded-2xl flex items-center justify-center mb-6">
+                    <i data-lucide="file-text" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold mb-2.5">FBR Tax Integration</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Auto-generate FBR-compliant invoices with PRC codes. Stay 100% compliant with Pakistan's tax system.</p>
+            </div>
+            <div class="feat-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="feat-icon w-14 h-14 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center mb-6">
+                    <i data-lucide="users" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold mb-2.5">Customer Management</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Build profiles, track purchase history, run loyalty programs, and send targeted promotions.</p>
+            </div>
+            <div class="feat-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="feat-icon w-14 h-14 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mb-6">
+                    <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold mb-2.5">Reports & Analytics</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Deep insights into sales trends, top products, peak hours, and employee performance dashboards.</p>
+            </div>
+            <div class="feat-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="feat-icon w-14 h-14 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center mb-6">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold mb-2.5">Multi-Branch Support</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Manage multiple outlets from one account. Transfer stock between branches with consolidated reports.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== RESTAURANT SOLUTION ===================== -->
+<section id="solutions" class="py-20 lg:py-28 bg-neutral-50/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+            <div class="relative obs">
+                <div class="rounded-2xl overflow-hidden shadow-2xl shadow-black/10 border border-neutral-200/50">
+                    <div class="bg-dark-800 px-4 py-2.5 flex items-center gap-2">
+                        <div class="flex gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></div>
+                        </div>
+                        <span class="ml-2 text-[10px] text-neutral-600">CISePOS — Restaurant Module</span>
+                    </div>
+                    <img src="https://picsum.photos/seed/restpos2025/750/480.jpg" class="w-full object-cover" alt="Restaurant POS">
+                </div>
+                <div class="absolute -bottom-5 -right-4 bg-white rounded-2xl shadow-xl p-4 border border-neutral-100 anim-float hidden sm:block">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-gradient-to-br from-green-500 to-emerald-400 rounded-xl flex items-center justify-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-400 font-medium">ORDER #1247</p>
+                            <p class="text-sm font-bold text-green-600">Completed ✓</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="obs">
+                <div class="inline-flex items-center gap-2 bg-orange-50 text-orange-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i>Restaurant POS
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Built for Pakistan's<br>Restaurant Industry</h2>
+                <p class="text-neutral-500 leading-relaxed mb-9">From small dhabas to large chains — table management, kitchen orders, split bills, and delivery tracking in real-time.</p>
+
+                <div class="space-y-5 mb-9">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-1">Table & Floor Management</p>
+                            <p class="text-sm text-neutral-400 leading-relaxed">Visual floor layout with drag-and-drop table assignments and live status tracking.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-1">Kitchen Display System</p>
+                            <p class="text-sm text-neutral-400 leading-relaxed">Send orders directly to kitchen screens. No more lost chits or miscommunication.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-1">Recipe & Food Costing</p>
+                            <p class="text-sm text-neutral-400 leading-relaxed">Track ingredient costs per dish and maintain profit margins automatically.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#contact" class="group inline-flex items-center gap-2 text-brand-500 hover:text-brand-600 font-bold text-sm transition-colors">
+                    Explore Restaurant POS <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== RETAIL SOLUTION ===================== -->
+<section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+            <div class="order-2 lg:order-1 obs">
+                <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>Retail POS
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Power Your Retail<br>Store Operations</h2>
+                <p class="text-neutral-500 leading-relaxed mb-9">Whether clothing, grocery, pharmacy, or electronics — CISePOS handles Pakistan's unique retail challenges.</p>
+
+                <div class="space-y-5 mb-9">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-1">Barcode & QR Scanning</p>
+                            <p class="text-sm text-neutral-400 leading-relaxed">All standard barcode formats supported. Generate QR codes for quick lookups.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-1">Variant Management</p>
+                            <p class="text-sm text-neutral-400 leading-relaxed">Handle sizes, colors, and other product variants with matrix inventory system.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-1">Supplier & Purchase Orders</p>
+                            <p class="text-sm text-neutral-400 leading-relaxed">Create POs, track deliveries, and auto-update stock on receiving goods.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#contact" class="group inline-flex items-center gap-2 text-blue-500 hover:text-blue-600 font-bold text-sm transition-colors">
+                    Explore Retail POS <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="relative order-1 lg:order-2 obs">
+                <div class="rounded-2xl overflow-hidden shadow-2xl shadow-black/10 border border-neutral-200/50">
+                    <div class="bg-dark-800 px-4 py-2.5 flex items-center gap-2">
+                        <div class="flex gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></div>
+                        </div>
+                        <span class="ml-2 text-[10px] text-neutral-600">CISePOS — Retail Module</span>
+                    </div>
+                    <img src="https://picsum.photos/seed/retailpos2025/750/480.jpg" class="w-full object-cover" alt="Retail POS">
+                </div>
+                <div class="absolute -bottom-5 -left-4 bg-white rounded-2xl shadow-xl p-4 border border-neutral-100 anim-float hidden sm:block" style="animation-delay:2s">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-xl flex items-center justify-center">
+                            <i data-lucide="package-check" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-400 font-medium">STOCK UPDATED</p>
+                            <p class="text-sm font-bold text-blue-600">+234 items synced</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 4-STEP WORKFLOW ===================== -->
+<section class="py-20 lg:py-28 bg-neutral-50/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 obs">
+            <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                <i data-lucide="route" class="w-3.5 h-3.5"></i>How It Works
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">Get Started in<br><span class="grad-text">4 Simple Steps</span></h2>
+            <p class="text-neutral-500 leading-relaxed">No complex setup. Go from signup to your first sale in under 30 minutes.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            <div class="hidden lg:block absolute top-[52px] left-[12.5%] right-[12.5%] h-[2px]" style="background:linear-gradient(90deg,#FF4D00,rgba(255,77,0,.15))"></div>
+
+            <div class="text-center relative obs">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-500 to-orange-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10 text-lg font-black font-display shadow-lg shadow-brand-500/30">1</div>
+                <h3 class="font-display text-lg font-bold mb-2">Sign Up Free</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Create your account with just email and phone. No credit card needed.</p>
+            </div>
+            <div class="text-center relative obs">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-500 to-orange-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10 text-lg font-black font-display shadow-lg shadow-brand-500/30">2</div>
+                <h3 class="font-display text-lg font-bold mb-2">Setup Your Store</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Add products, set prices, configure tax rates, customize receipts.</p>
+            </div>
+            <div class="text-center relative obs">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-500 to-orange-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10 text-lg font-black font-display shadow-lg shadow-brand-500/30">3</div>
+                <h3 class="font-display text-lg font-bold mb-2">Connect Hardware</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Plug in scanner, printer, cash drawer — or use any tablet/PC.</p>
+            </div>
+            <div class="text-center relative obs">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-500 to-orange-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10 text-lg font-black font-display shadow-lg shadow-brand-500/30">4</div>
+                <h3 class="font-display text-lg font-bold mb-2">Start Selling</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed">Ring up your first sale, generate FBR invoice, and grow.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== INTEGRATIONS ===================== -->
+<section id="integrations" class="py-20 lg:py-28 bg-dark-950 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-500/3 rounded-full blur-[100px]"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="obs">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                    <i data-lucide="plug" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span class="text-[11px] font-bold text-orange-300 tracking-wider uppercase">Integrations</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-5">Connects With Tools<br>You Already Use</h2>
+                <p class="text-neutral-400 leading-relaxed mb-10">Seamless integrations so you don't switch between systems. Sync data, automate workflows, save hours every week.</p>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 glass rounded-2xl p-5">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="shopping-cart" class="w-6 h-6 text-purple-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white">WooCommerce Sync</p>
+                            <p class="text-xs text-neutral-500 leading-relaxed mt-0.5">Real-time product, order, and inventory sync between your online store and POS.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 glass rounded-2xl p-5">
+                        <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="landmark" class="w-6 h-6 text-green-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white">FBR IRIS Integration</p>
+                            <p class="text-xs text-neutral-500 leading-relaxed mt-0.5">Direct integration for real-time tax invoicing and full FBR compliance.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 glass rounded-2xl p-5">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="wallet" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white">Payment Gateways</p>
+                            <p class="text-xs text-neutral-500 leading-relaxed mt-0.5">JazzCash, EasyPaisa, HBL, Bank Alfalah, and all major card networks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3.5 obs">
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="shopping-cart" class="w-8 h-8 text-purple-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">WooCommerce</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="landmark" class="w-8 h-8 text-green-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">FBR IRIS</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="credit-card" class="w-8 h-8 text-red-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">JazzCash</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="smartphone" class="w-8 h-8 text-green-300"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">EasyPaisa</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="building-2" class="w-8 h-8 text-blue-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">HBL</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="database" class="w-8 h-8 text-amber-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">QuickBooks</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="printer" class="w-8 h-8 text-cyan-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">Thermal Print</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="scan-barcode" class="w-8 h-8 text-pink-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">Barcode</span>
+                </div>
+                <div class="int-card glass rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-default">
+                    <i data-lucide="tablet-smartphone" class="w-8 h-8 text-indigo-400"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300">Android / iOS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== DASHBOARD PREVIEW ===================== -->
+<section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 obs">
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">See Your Business<br><span class="grad-text">At a Glance</span></h2>
+            <p class="text-neutral-500 leading-relaxed">A powerful dashboard giving you real-time visibility into every aspect of operations.</p>
+        </div>
+
+        <div class="dash-frame obs">
+            <div class="bg-dark-800 px-5 py-3 flex items-center gap-3">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-[#ff5f57]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#febc2e]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#28c840]"></div>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <div class="bg-dark-700 rounded-lg px-4 py-1 flex items-center gap-2">
+                        <i data-lucide="lock" class="w-3 h-3 text-green-400"></i>
+                        <span class="text-[11px] text-neutral-400">dashboard.cisepos.pk</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 min-h-[320px] lg:min-h-[460px] bg-dark-900">
+                <!-- Sidebar -->
+                <div class="col-span-3 lg:col-span-2 bg-dark-800/50 border-r border-white/5 p-3 hidden md:block">
+                    <div class="flex items-center gap-2 px-3 py-3 mb-4">
+                        <div class="w-7 h-7 bg-gradient-to-br from-brand-500 to-orange-400 rounded-lg flex items-center justify-center">
+                            <i data-lucide="monitor-point-of-sale" class="w-3.5 h-3.5 text-white"></i>
+                        </div>
+                        <span class="text-xs font-bold text-white">CISePOS</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <div class="dash-sidebar-item active flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium cursor-default"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Dashboard</div>
+                        <div class="dash-sidebar-item flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium text-neutral-500 cursor-default"><i data-lucide="shopping-bag" class="w-4 h-4"></i>POS</div>
+                        <div class="dash-sidebar-item flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium text-neutral-500 cursor-default"><i data-lucide="package" class="w-4 h-4"></i>Inventory</div>
+                        <div class="dash-sidebar-item flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium text-neutral-500 cursor-default"><i data-lucide="users" class="w-4 h-4"></i>Customers</div>
+                        <div class="dash-sidebar-item flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium text-neutral-500 cursor-default"><i data-lucide="file-text" class="w-4 h-4"></i>Invoices</div>
+                        <div class="dash-sidebar-item flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium text-neutral-500 cursor-default"><i data-lucide="bar-chart-3" class="w-4 h-4"></i>Reports</div>
+                        <div class="dash-sidebar-item flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[11px] font-medium text-neutral-500 cursor-default"><i data-lucide="settings" class="w-4 h-4"></i>Settings</div>
+                    </div>
+                </div>
+                <!-- Main -->
+                <div class="col-span-12 md:col-span-9 lg:col-span-10 p-4 lg:p-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-5">
+                        <div class="bg-gradient-to-br from-blue-500/10 to-blue-600/5 rounded-2xl p-4 border border-blue-500/10">
+                            <p class="text-[10px] text-blue-400 font-bold uppercase tracking-wider mb-1">Today's Sales</p>
+                            <p class="text-xl lg:text-2xl font-extrabold text-white font-display">Rs. 284,500</p>
+                            <p class="text-[11px] text-green-400 mt-1.5 flex items-center gap-1 font-medium"><i data-lucide="trending-up" class="w-3 h-3"></i>+12.5%</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-2xl p-4 border border-green-500/10">
+                            <p class="text-[10px] text-green-400 font-bold uppercase tracking-wider mb-1">Orders</p>
+                            <p class="text-xl lg:text-2xl font-extrabold text-white font-display">147</p>
+                            <p class="text-[11px] text-green-400 mt-1.5 flex items-center gap-1 font-medium"><i data-lucide="trending-up" class="w-3 h-3"></i>+8.3%</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-2xl p-4 border border-amber-500/10">
+                            <p class="text-[10px] text-amber-400 font-bold uppercase tracking-wider mb-1">Avg. Order</p>
+                            <p class="text-xl lg:text-2xl font-extrabold text-white font-display">Rs. 1,935</p>
+                            <p class="text-[11px] text-red-400 mt-1.5 flex items-center gap-1 font-medium"><i data-lucide="trending-down" class="w-3 h-3"></i>-2.1%</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-2xl p-4 border border-purple-500/10">
+                            <p class="text-[10px] text-purple-400 font-bold uppercase tracking-wider mb-1">FBR Filed</p>
+                            <p class="text-xl lg:text-2xl font-extrabold text-white font-display">142</p>
+                            <p class="text-[11px] text-green-400 mt-1.5 flex items-center gap-1 font-medium"><i data-lucide="check-circle" class="w-3 h-3"></i>100%</p>
+                        </div>
+                    </div>
+                    <div class="grid lg:grid-cols-3 gap-4">
+                        <div class="lg:col-span-2 bg-dark-800/50 rounded-2xl p-5 border border-white/5">
+                            <p class="text-xs font-bold text-white mb-5">Sales This Week</p>
+                            <div class="flex items-end gap-3 h-28 lg:h-36">
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500/60 to-brand-500/20" style="height:45%"></div><span class="text-[10px] text-neutral-600">Mon</span></div>
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500/60 to-brand-500/20" style="height:65%"></div><span class="text-[10px] text-neutral-600">Tue</span></div>
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500/60 to-brand-500/20" style="height:55%"></div><span class="text-[10px] text-neutral-600">Wed</span></div>
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500/60 to-brand-500/20" style="height:80%"></div><span class="text-[10px] text-neutral-600">Thu</span></div>
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500 to-brand-400 shadow-lg shadow-brand-500/20" style="height:95%"></div><span class="text-[10px] text-white font-bold">Fri</span></div>
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500/60 to-brand-500/20" style="height:70%"></div><span class="text-[10px] text-neutral-600">Sat</span></div>
+                                <div class="flex-1 flex flex-col items-center gap-1.5"><div class="w-full rounded-lg bg-gradient-to-t from-brand-500/60 to-brand-500/20" style="height:35%"></div><span class="text-[10px] text-neutral-600">Sun</span></div>
+                            </div>
+                        </div>
+                        <div class="bg-dark-800/50 rounded-2xl p-5 border border-white/5">
+                            <p class="text-xs font-bold text-white mb-5">Top Products</p>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-8 h-8 bg-brand-500/20 rounded-lg flex items-center justify-center text-[10px] font-black text-brand-400">1</div><span class="text-xs font-medium text-neutral-300">Chicken Biryani</span></div><span class="text-xs font-bold text-white">Rs. 48.2K</span></div>
+                                <div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-[10px] font-bold text-neutral-500">2</div><span class="text-xs font-medium text-neutral-300">Naan Pair</span></div><span class="text-xs font-bold text-white">Rs. 22.1K</span></div>
+                                <div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-[10px] font-bold text-neutral-500">3</div><span class="text-xs font-medium text-neutral-300">Chai Special</span></div><span class="text-xs font-bold text-white">Rs. 18.7K</span></div>
+                                <div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-[10px] font-bold text-neutral-500">4</div><span class="text-xs font-medium text-neutral-300">Karahi Gosht</span></div><span class="text-xs font-bold text-white">Rs. 15.3K</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing" class="py-20 lg:py-28 bg-neutral-50/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-6 obs">
+            <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                <i data-lucide="tag" class="w-3.5 h-3.5"></i>Pricing
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">Simple, Transparent<br><span class="grad-text">Pricing</span></h2>
+            <p class="text-neutral-500 leading-relaxed">No hidden fees. No long-term contracts. Pick the plan that fits.</p>
+        </div>
+
+        <!-- Toggle -->
+        <div class="flex items-center justify-center gap-3 mb-14 obs">
+            <span class="text-sm font-semibold text-neutral-900" id="m-label">Monthly</span>
+            <button id="bill-toggle" onclick="toggleBill()" class="relative w-14 h-7 bg-neutral-200 rounded-full transition-colors duration-300">
+                <div id="toggle-dot" class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-300"></div>
+            </button>
+            <span class="text-sm font-medium text-neutral-400" id="y-label">Yearly <span class="text-brand-500 text-xs font-bold">Save 20%</span></span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <!-- Starter -->
+            <div class="price-card bg-white rounded-3xl p-8 border border-neutral-100 obs">
+                <div class="mb-7">
+                    <h3 class="font-display text-lg font-bold mb-1">Starter</h3>
+                    <p class="text-sm text-neutral-400">For small shops</p>
+                </div>
+                <div class="mb-7">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-black font-display price-amt" data-m="2999" data-y="2399">Rs. 2,999</span>
+                        <span class="text-sm text-neutral-400 price-per">/month</span>
+                    </div>
+                </div>
+                <a href="#contact" class="block w-full text-center py-3.5 px-6 rounded-2xl border-2 border-neutral-200 text-sm font-bold hover:border-neutral-300 hover:bg-neutral-50 transition-all mb-8">Start Free Trial</a>
+                <div class="space-y-3.5">
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">1 Terminal</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Up to 500 Products</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Basic Reports</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">FBR Invoices</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Email Support</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="x" class="w-4 h-4 text-neutral-300 flex-shrink-0"></i><span class="text-sm text-neutral-400">Multi-Branch</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="x" class="w-4 h-4 text-neutral-300 flex-shrink-0"></i><span class="text-sm text-neutral-400">WooCommerce Sync</span></div>
+                </div>
+            </div>
+
+            <!-- Business -->
+            <div class="price-card price-pop bg-white rounded-3xl p-8 obs">
+                <div class="mb-7">
+                    <h3 class="font-display text-lg font-bold mb-1">Business</h3>
+                    <p class="text-sm text-neutral-400">For growing businesses</p>
+                </div>
+                <div class="mb-7">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-black font-display text-brand-500 price-amt" data-m="5999" data-y="4799">Rs. 5,999</span>
+                        <span class="text-sm text-neutral-400 price-per">/month</span>
+                    </div>
+                </div>
+                <a href="#contact" class="block w-full text-center py-3.5 px-6 rounded-2xl bg-gradient-to-r from-brand-500 to-orange-500 hover:from-brand-600 hover:to-orange-600 text-white text-sm font-bold transition-all hover:shadow-lg hover:shadow-brand-500/25 mb-8">Start Free Trial</a>
+                <div class="space-y-3.5">
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Up to 3 Terminals</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Unlimited Products</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Advanced Analytics</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">FBR Integration</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Customer Management</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Multi-Branch (3)</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">WooCommerce Sync</span></div>
+                </div>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="price-card bg-white rounded-3xl p-8 border border-neutral-100 obs">
+                <div class="mb-7">
+                    <h3 class="font-display text-lg font-bold mb-1">Enterprise</h3>
+                    <p class="text-sm text-neutral-400">For large-scale ops</p>
+                </div>
+                <div class="mb-7">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-black font-display price-amt" data-m="12999" data-y="10399">Rs. 12,999</span>
+                        <span class="text-sm text-neutral-400 price-per">/month</span>
+                    </div>
+                </div>
+                <a href="#contact" class="block w-full text-center py-3.5 px-6 rounded-2xl border-2 border-neutral-200 text-sm font-bold hover:border-neutral-300 hover:bg-neutral-50 transition-all mb-8">Contact Sales</a>
+                <div class="space-y-3.5">
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Unlimited Terminals</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Unlimited Products</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Custom BI Reports</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">All Integrations</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Unlimited Branches</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">Dedicated Manager</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i><span class="text-sm text-neutral-600">24/7 Priority Support</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 obs">
+            <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i>Reviews
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">What Business Owners<br><span class="grad-text">Say About Us</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="test-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="flex items-center gap-0.5 mb-5">
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                </div>
+                <p class="text-sm text-neutral-600 leading-relaxed mb-7">"CISePOS completely changed our restaurant operations. The KDS integration saved us 30 minutes per busy hour. FBR invoicing is now automatic — no more manual entries."</p>
+                <div class="flex items-center gap-3.5">
+                    <img src="https://picsum.photos/seed/ahmedk2/48/48.jpg" class="w-11 h-11 rounded-full object-cover ring-2 ring-brand-100">
+                    <div>
+                        <p class="text-sm font-bold">Ahmed Khan</p>
+                        <p class="text-xs text-neutral-400">Owner, Karachi Darbar — Lahore</p>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="flex items-center gap-0.5 mb-5">
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                </div>
+                <p class="text-sm text-neutral-600 leading-relaxed mb-7">"We have 4 outlets in Islamabad and managing them was a nightmare. Now I see live sales from all branches on my phone. Stock transfers work seamlessly."</p>
+                <div class="flex items-center gap-3.5">
+                    <img src="https://picsum.photos/seed/fatimas2/48/48.jpg" class="w-11 h-11 rounded-full object-cover ring-2 ring-brand-100">
+                    <div>
+                        <p class="text-sm font-bold">Fatima Syed</p>
+                        <p class="text-xs text-neutral-400">Ops Head, Style House — Islamabad</p>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card bg-white rounded-2xl p-7 border border-neutral-100 obs">
+                <div class="flex items-center gap-0.5 mb-5">
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                </div>
+                <p class="text-sm text-neutral-600 leading-relaxed mb-7">"WooCommerce sync is a game-changer. Online orders and walk-in sales share the same inventory. No more overselling. Support even helped us on a Sunday."</p>
+                <div class="flex items-center gap-3.5">
+                    <img src="https://picsum.photos/seed/umarf2/48/48.jpg" class="w-11 h-11 rounded-full object-cover ring-2 ring-brand-100">
+                    <div>
+                        <p class="text-sm font-bold">Umar Farooq</p>
+                        <p class="text-xs text-neutral-400">CEO, TechBazar — Karachi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="py-20 lg:py-28 bg-neutral-50/70">
+    <div class="max-w-3xl mx-auto px-5 lg:px-8">
+        <div class="text-center mb-14 obs">
+            <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>FAQ
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3 obs" id="faq-box">
+            <div class="faq-item bg-white rounded-2xl border border-neutral-100 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left">
+                    <span class="text-sm font-bold pr-4">Do I need special hardware to use CISePOS?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-400 faq-chev flex-shrink-0"></i>
+                </button>
+                <div class="faq-ans px-6 text-sm text-neutral-500 leading-relaxed">No. CISePOS works on any laptop, desktop, tablet, or Android device. For barcode scanning, receipt printing, and cash drawer, connect compatible USB or Bluetooth devices.</div>
+            </div>
+            <div class="faq-item bg-white rounded-2xl border border-neutral-100 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left">
+                    <span class="text-sm font-bold pr-4">Is CISePOS FBR-compliant?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-400 faq-chev flex-shrink-0"></i>
+                </button>
+                <div class="faq-ans px-6 text-sm text-neutral-500 leading-relaxed">Yes, 100%. CISePOS is integrated with FBR's IRIS system. Every invoice is automatically filed with proper PRC/PRC+ codes in real-time.</div>
+            </div>
+            <div class="faq-item bg-white rounded-2xl border border-neutral-100 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left">
+                    <span class="text-sm font-bold pr-4">Can I try it for free?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-400 faq-chev flex-shrink-0"></i>
+                </button>
+                <div class="faq-ans px-6 text-sm text-neutral-500 leading-relaxed">Absolutely. 14-day free trial with full access. No credit card required. Need more time? Just ask and we'll extend it.</div>
+            </div>
+            <div class="faq-item bg-white rounded-2xl border border-neutral-100 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left">
+                    <span class="text-sm font-bold pr-4">Does it work offline?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-400 faq-chev flex-shrink-0"></i>
+                </button>
+                <div class="faq-ans px-6 text-sm text-neutral-500 leading-relaxed">Yes. Offline mode lets you continue sales, payments, and receipts. Data syncs automatically when connectivity returns. FBR invoices queue and submit once online.</div>
+            </div>
+            <div class="faq-item bg-white rounded-2xl border border-neutral-100 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left">
+                    <span class="text-sm font-bold pr-4">How does WooCommerce sync work?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-400 faq-chev flex-shrink-0"></i>
+                </button>
+                <div class="faq-ans px-6 text-sm text-neutral-500 leading-relaxed">Install our plugin, enter your API key, and your online store syncs in real-time. Products, prices, stock, and orders stay in sync automatically.</div>
+            </div>
+            <div class="faq-item bg-white rounded-2xl border border-neutral-100 overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left">
+                    <span class="text-sm font-bold pr-4">What support do you offer?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-400 faq-chev flex-shrink-0"></i>
+                </button>
+                <div class="faq-ans px-6 text-sm text-neutral-500 leading-relaxed">Phone, WhatsApp, email, and remote desktop. Starter gets email support. Business gets phone + WhatsApp. Enterprise gets a dedicated manager with 24/7 priority support.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== BLOG ===================== -->
+<section id="blog" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="flex items-end justify-between mb-14 obs">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>Blog
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Recent Articles</h2>
+            </div>
+            <a href="#" class="hidden sm:inline-flex items-center gap-2 text-brand-500 hover:text-brand-600 font-bold text-sm transition-colors">View All <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <a href="#" class="blog-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-xl hover:shadow-neutral-900/5 transition-all duration-500 obs">
+                <div class="aspect-[16/10] overflow-hidden"><img src="https://picsum.photos/seed/fbrtax25/600/375.jpg" class="blog-img w-full h-full object-cover" alt=""></div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-[10px] font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase tracking-wider">Tax</span>
+                        <span class="text-xs text-neutral-400">Jan 15, 2025</span>
+                    </div>
+                    <h3 class="font-display text-[15px] font-bold mb-2 leading-snug hover:text-brand-500 transition-colors">FBR POS Invoice Requirements in 2025: What Every Business Needs to Know</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed line-clamp-2">Complete breakdown of FBR's updated POS invoicing rules and how CISePOS keeps you compliant.</p>
+                </div>
+            </a>
+            <a href="#" class="blog-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-xl hover:shadow-neutral-900/5 transition-all duration-500 obs">
+                <div class="aspect-[16/10] overflow-hidden"><img src="https://picsum.photos/seed/restgrowth25/600/375.jpg" class="blog-img w-full h-full object-cover" alt=""></div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full uppercase tracking-wider">Restaurant</span>
+                        <span class="text-xs text-neutral-400">Jan 8, 2025</span>
+                    </div>
+                    <h3 class="font-display text-[15px] font-bold mb-2 leading-snug hover:text-brand-500 transition-colors">5 Ways a POS System Can Increase Your Restaurant's Profit Margins</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed line-clamp-2">From reducing food waste to optimizing table turnover — the right POS pays for itself.</p>
+                </div>
+            </a>
+            <a href="#" class="blog-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-xl hover:shadow-neutral-900/5 transition-all duration-500 obs">
+                <div class="aspect-[16/10] overflow-hidden"><img src="https://picsum.photos/seed/wooync25/600/375.jpg" class="blog-img w-full h-full object-cover" alt=""></div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full uppercase tracking-wider">Integration</span>
+                        <span class="text-xs text-neutral-400">Dec 28, 2024</span>
+                    </div>
+                    <h3 class="font-display text-[15px] font-bold mb-2 leading-snug hover:text-brand-500 transition-colors">How to Sync WooCommerce With Your POS: Step-by-Step Guide</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed line-clamp-2">A practical walkthrough for connecting your WordPress store with CISePOS.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="py-20 lg:py-28 bg-neutral-50/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20">
+            <div class="obs">
+                <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-600 text-[11px] font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>Contact
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Ready to Transform<br>Your Business?</h2>
+                <p class="text-neutral-500 leading-relaxed mb-10">Fill out the form and we'll respond within 2 hours on business days.</p>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-500/10 to-orange-400/5 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="w-5 h-5 text-brand-500"></i></div>
+                        <div><p class="text-sm font-bold mb-0.5">Call Us</p><p class="text-sm text-neutral-500">+92 311 1234567</p><p class="text-xs text-neutral-400">Mon-Sat, 9 AM - 7 PM</p></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500/10 to-emerald-400/5 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="message-circle" class="w-5 h-5 text-green-500"></i></div>
+                        <div><p class="text-sm font-bold mb-0.5">WhatsApp</p><p class="text-sm text-neutral-500">+92 311 1234567</p><p class="text-xs text-neutral-400">Quick replies, even weekends</p></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500/10 to-cyan-400/5 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-5 h-5 text-blue-500"></i></div>
+                        <div><p class="text-sm font-bold mb-0.5">Email</p><p class="text-sm text-neutral-500">sales@cisepos.pk</p><p class="text-xs text-neutral-400">Response within 2 hours</p></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500/10 to-violet-400/5 rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-purple-500"></i></div>
+                        <div><p class="text-sm font-bold mb-0.5">Office</p><p class="text-sm text-neutral-500">Office #12, 3rd Floor, Gulberg III, Lahore</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="obs">
+                <form id="c-form" onsubmit="submitForm(event)" class="bg-white rounded-3xl p-8 lg:p-10 border border-neutral-100 shadow-xl shadow-neutral-900/5">
+                    <h3 class="font-display text-xl font-bold mb-7">Request a Free Demo</h3>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div><label class="block text-xs font-bold text-neutral-700 mb-1.5">Full Name *</label><input type="text" required placeholder="Muhammad Ali" class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all bg-white placeholder:text-neutral-300"></div>
+                        <div><label class="block text-xs font-bold text-neutral-700 mb-1.5">Phone *</label><input type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all bg-white placeholder:text-neutral-300"></div>
+                    </div>
+                    <div class="mb-4"><label class="block text-xs font-bold text-neutral-700 mb-1.5">Email *</label><input type="email" required placeholder="ali@business.com" class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all bg-white placeholder:text-neutral-300"></div>
+                    <div class="mb-4"><label class="block text-xs font-bold text-neutral-700 mb-1.5">Business Type *</label>
+                        <select required class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all bg-white text-neutral-600">
+                            <option value="" disabled selected>Select your business type</option>
+                            <option>Restaurant / Café</option><option>Retail Store</option><option>Pharmacy</option><option>Grocery / Supermarket</option><option>Clothing / Fashion</option><option>Electronics</option><option>Service Business</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-4"><label class="block text-xs font-bold text-neutral-700 mb-1.5">City</label><input type="text" placeholder="Lahore" class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all bg-white placeholder:text-neutral-300"></div>
+                    <div class="mb-7"><label class="block text-xs font-bold text-neutral-700 mb-1.5">Message</label><textarea rows="3" placeholder="Tell us about your needs..." class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all bg-white placeholder:text-neutral-300 resize-none"></textarea></div>
+                    <button type="submit" id="sub-btn" class="w-full bg-gradient-to-r from-brand-500 to-orange-500 hover:from-brand-600 hover:to-orange-600 text-white font-bold py-4 rounded-2xl transition-all hover:shadow-xl hover:shadow-brand-500/25 text-sm flex items-center justify-center gap-2">
+                        <span>Request Free Demo</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <p class="text-[11px] text-neutral-400 text-center mt-4">By submitting, you agree to our Privacy Policy. No spam, ever.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-dark-950"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-orange-500/5"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/8 rounded-full blur-[150px]"></div>
+    
+    <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center relative z-10 obs">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-6">Start Your 14-Day<br>Free Trial Today</h2>
+        <p class="text-neutral-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">Join 5,000+ Pakistani businesses already using CISePOS. No credit card required.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-500 to-orange-500 hover:from-brand-600 hover:to-orange-600 text-white font-bold px-8 py-4 rounded-2xl transition-all hover:shadow-2xl hover:shadow-brand-500/30 hover:-translate-y-0.5 text-sm">
+                Get Started Free <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="tel:+923111234567" class="inline-flex items-center justify-center gap-2.5 glass hover:bg-white/10 text-white font-medium px-8 py-4 rounded-2xl transition-all text-sm">
+                <i data-lucide="phone" class="w-4 h-4"></i>Call: 0311-1234567
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-dark-950 border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 mb-14">
+            <div class="lg:col-span-2">
+                <a href="#" class="flex items-center gap-2.5 mb-6">
+                    <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-orange-400 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/20"><i data-lucide="monitor-point-of-sale" class="w-5 h-5 text-white"></i></div>
+                    <span class="font-display font-extrabold text-xl text-white">CISePOS</span>
+                </a>
+                <p class="text-sm text-neutral-500 leading-relaxed mb-6 max-w-sm">Pakistan's leading POS software. FBR-compliant, cloud-powered, built for local needs.</p>
+                <div class="flex items-center gap-2.5">
+                    <a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-xl flex items-center justify-center transition-colors border border-white/5"><i data-lucide="facebook" class="w-4 h-4 text-neutral-500"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-xl flex items-center justify-center transition-colors border border-white/5"><i data-lucide="instagram" class="w-4 h-4 text-neutral-500"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-xl flex items-center justify-center transition-colors border border-white/5"><i data-lucide="linkedin" class="w-4 h-4 text-neutral-500"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-xl flex items-center justify-center transition-colors border border-white/5"><i data-lucide="youtube" class="w-4 h-4 text-neutral-500"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-[10px] font-bold uppercase tracking-[.15em] text-neutral-500 mb-5">Product</h4>
+                <ul class="space-y-3">
+                    <li><a href="#features" class="text-sm text-neutral-500 hover:text-white transition-colors">Features</a></li>
+                    <li><a href="#pricing" class="text-sm text-neutral-500 hover:text-white transition-colors">Pricing</a></li>
+                    <li><a href="#integrations" class="text-sm text-neutral-500 hover:text-white transition-colors">Integrations</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Hardware</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Updates</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[10px] font-bold uppercase tracking-[.15em] text-neutral-500 mb-5">Solutions</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Restaurant POS</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Retail POS</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Pharmacy POS</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Grocery POS</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Service POS</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[10px] font-bold uppercase tracking-[.15em] text-neutral-500 mb-5">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="#blog" class="text-sm text-neutral-500 hover:text-white transition-colors">Blog</a></li>
+                    <li><a href="#contact" class="text-sm text-neutral-500 hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-neutral-600">&copy; 2025 CISePOS. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-xs text-neutral-600 hover:text-neutral-400 transition-colors">Terms</a>
+                <a href="#" class="text-xs text-neutral-600 hover:text-neutral-400 transition-colors">Privacy</a>
+                <a href="#" class="text-xs text-neutral-600 hover:text-neutral-400 transition-colors">Refund</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===================== VIDEO MODAL ===================== -->
+<div id="v-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeVideo(event)">
+    <div class="relative w-full max-w-4xl bg-dark-900 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+        <button onclick="closeVideo()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"><i data-lucide="x" class="w-5 h-5 text-white"></i></button>
+        <div class="aspect-video bg-dark-800 flex items-center justify-center">
+            <div class="text-center">
+                <div class="w-24 h-24 bg-gradient-to-br from-brand-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-5 cursor-pointer hover:scale-110 transition-transform shadow-2xl shadow-brand-500/40" id="vid-play">
+                    <i data-lucide="play" class="w-10 h-10 text-white ml-1" fill="white"></i>
+                </div>
+                <p class="text-white font-display font-bold text-lg">CISePOS Complete Product Demo</p>
+                <p class="text-neutral-500 text-sm mt-1">Click play to start</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== JS ===================== -->
+<script>
+    lucide.createIcons({attrs:{"stroke-width":1.5}});
+
+    // Mobile Menu
+    let mobOpen=false;
+    document.getElementById('mob-toggle').addEventListener('click',()=>{
+        mobOpen=!mobOpen;
+        document.getElementById('mob-menu').classList.toggle('open',mobOpen);
+    });
+    document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',()=>{mobOpen=false;document.getElementById('mob-menu').classList.remove('open')}));
+
+    // Navbar scroll
+    const nav=document.getElementById('navbar');
+    let lastScroll=0;
+    window.addEventListener('scroll',()=>{
+        const y=window.scrollY;
+        if(y>80){
+            nav.style.background='rgba(255,255,255,.92)';
+            nav.style.backdropFilter='blur(20px)';
+            nav.style.borderBottom='1px solid rgba(0,0,0,.06)';
+            nav.style.boxShadow='0 1px 3px rgba(0,0,0,.04)';
+        }else if(y>50){
+            nav.style.background='rgba(10,10,10,.85)';
+            nav.style.backdropFilter='blur(20px)';
+            nav.style.borderBottom='1px solid rgba(255,255,255,.05)';
+            nav.style.boxShadow='none';
+        }else{
+            nav.style.background='transparent';
+            nav.style.backdropFilter='none';
+            nav.style.borderBottom='none';
+            nav.style.boxShadow='none';
+        }
+        lastScroll=y;
+    });
+
+    // Video Modal
+    function openVideo(){const m=document.getElementById('v-modal');m.classList.remove('hidden');m.classList.add('flex');document.body.style.overflow='hidden'}
+    function closeVideo(e){if(e&&e.target!==e.currentTarget)return;const m=document.getElementById('v-modal');m.classList.add('hidden');m.classList.remove('flex');document.body.style.overflow=''}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
+
+    // FAQ
+    function toggleFaq(btn){
+        const item=btn.parentElement,ans=item.querySelector('.faq-ans'),chev=btn.querySelector('.faq-chev'),open=ans.classList.contains('open');
+        document.querySelectorAll('.faq-ans').forEach(a=>a.classList.remove('open'));
+        document.querySelectorAll('.faq-chev').forEach(c=>c.classList.remove('open'));
+        if(!open){ans.classList.add('open');chev.classList.add('open')}
+    }
+
+    // Pricing Toggle
+    let isY=false;
+    function toggleBill(){
+        isY=!isY;
+        const t=document.getElementById('bill-toggle'),d=document.getElementById('toggle-dot'),ml=document.getElementById('m-label'),yl=document.getElementById('y-label');
+        if(isY){t.style.background='linear-gradient(135deg,#FF4D00,#ff8c42)';d.style.transform='translateX(28px)';ml.classList.add('text-neutral-400');ml.classList.remove('text-neutral-900');yl.classList.add('text-neutral-900');yl.classList.remove('text-neutral-400')}
+        else{t.style.background='#e5e5e5';d.style.transform='translateX(0)';ml.classList.remove('text-neutral-400');ml.classList.add('text-neutral-900');yl.classList.remove('text-neutral-900');yl.classList.add('text-neutral-400')}
+        document.querySelectorAll('.price-amt').forEach(el=>{const a=isY?+el.dataset.y:+el.dataset.m;el.textContent='Rs. '+a.toLocaleString('en-PK')});
+        document.querySelectorAll('.price-per').forEach(el=>{el.textContent=isY?'/month (yearly)':'/month'});
+    }
+
+    // Form
+    function submitForm(e){
+        e.preventDefault();
+        const b=document.getElementById('sub-btn'),orig=b.innerHTML;
+        b.innerHTML='<svg class="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg><span>Sending...</span>';
+        b.disabled=true;
+        setTimeout(()=>{b.innerHTML=orig;b.disabled=false;e.target.reset();showToast('Demo request sent! We\'ll contact you within 2 hours.')},1500);
+    }
+
+    // Toast
+    function showToast(msg){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000)}
+
+    // Scroll Observer
+    const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.obs').forEach(el=>obs.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'})}})});
+</script>
+</body>
+</html>

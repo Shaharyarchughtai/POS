@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CiSePOS — Point of Sale Software for Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2A38;--navy-deep:#081A24;--teal:#12A398;--teal-bright:#1FD6C4;
+    --paper:#F6F4EE;--paper-line:#E4E0D4;--ink:#12222B;--ink-soft:#4C5F68;
+    --amber:#F2A93B;--red:#C43C3C;--line:rgba(14,42,56,0.12);--radius:14px;--max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:rgba(18,163,152,0.08);border:1px solid rgba(18,163,152,0.25);padding:6px 14px;border-radius:100px;}
+  .eyebrow::before{content:"●";font-size:8px;color:var(--teal-bright);}
+  section{position:relative;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;white-space:nowrap;font-family:'Inter',sans-serif;}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--teal);color:#04211D;}
+  .btn-primary:hover{background:var(--teal-bright);box-shadow:0 10px 24px rgba(31,214,196,0.30);}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.28);color:#fff;}
+  .btn-ghost:hover{border-color:#fff;}
+  .btn-dark{background:var(--navy);color:#fff;}
+  .btn-dark:hover{background:var(--navy-deep);}
+  .btn-outline{background:transparent;border:1px solid var(--line);color:var(--ink);}
+  .btn-outline:hover{border-color:var(--navy);}
+  .btn-white{background:#fff;color:var(--navy);border:none;}
+  .btn-white:hover{background:#f0efea;box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,244,238,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:var(--max);margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:700;font-size:19px;}
+  .logo .mark{width:28px;height:28px;border-radius:7px;background:var(--navy);position:relative;overflow:hidden;}
+  .logo .mark::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--teal-bright) 0%,transparent 60%);}
+  .nav-links{display:flex;gap:34px;font-size:14.5px;font-weight:500;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-cta .tel{font-size:14px;color:var(--ink-soft);font-family:'IBM Plex Mono';}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .2s ease;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:49;background:rgba(246,244,238,0.97);backdrop-filter:blur(12px);flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-family:'Space Grotesk';font-size:22px;font-weight:600;color:var(--ink);transition:color .15s;}
+  .mobile-menu a:hover{color:var(--teal);}
+  .mobile-menu .mobile-tel{font-family:'IBM Plex Mono';font-size:15px;color:var(--ink-soft);margin-top:12px;}
+  @media(max-width:900px){.nav-links,.nav-cta .tel{display:none;}.hamburger{display:flex;}}
+
+  /* HERO */
+  .hero{background:radial-gradient(1100px 500px at 15% -10%,#123B4C 0%,var(--navy) 45%,var(--navy-deep) 100%);color:#fff;padding:74px 0 40px;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;font-weight:700;margin:20px 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--teal-bright);}
+  .hero p.sub{font-size:17px;line-height:1.6;color:#C4D2D6;max-width:490px;margin:0 0 30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px;}
+  .hero-meta{display:flex;gap:26px;font-size:13px;color:#8FA6AD;font-family:'IBM Plex Mono';}
+  .hero-meta span{display:flex;align-items:center;gap:7px;}
+  .hero-meta span::before{content:"✓";color:var(--teal-bright);font-weight:700;}
+  .funnel-card{background:#0B222E;border:1px solid rgba(255,255,255,0.10);border-radius:18px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,0.45);opacity:0;transform:translateY(24px);animation:fadeUp .7s .3s ease forwards;}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+  .video-frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(160deg,#103544 0%,#0A222D 60%),repeating-linear-gradient(115deg,rgba(255,255,255,0.03) 0 2px,transparent 2px 26px);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .video-frame .glow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(31,214,196,0.28),transparent 70%);top:-60px;right:-60px;}
+  .play-btn{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,0.35);transition:transform .2s ease;}
+  .funnel-card:hover .play-btn{transform:scale(1.07);}
+  .play-btn::after{content:"";width:0;height:0;margin-left:4px;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:18px solid var(--navy);}
+  .video-caption{position:absolute;bottom:14px;left:14px;z-index:2;font-size:12.5px;color:#EAF3F1;background:rgba(6,20,26,0.55);padding:6px 12px;border-radius:100px;font-family:'IBM Plex Mono';border:1px solid rgba(255,255,255,0.15);}
+  .funnel-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin-top:16px;padding:14px 8px 4px;}
+  .funnel-step{text-align:center;transition:transform .2s ease;}
+  .funnel-step.lit{transform:scale(1.06);}
+  .funnel-step .num{font-family:'IBM Plex Mono';font-size:11px;color:var(--teal-bright);display:block;margin-bottom:4px;}
+  .funnel-step .lbl{font-size:12.5px;color:#D6E2E0;font-weight:500;line-height:1.3;}
+  .funnel-arrow{color:rgba(255,255,255,0.25);font-size:16px;}
+  .funnel-rate{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,0.15);font-family:'IBM Plex Mono';font-size:12px;color:#8FA6AD;}
+  .funnel-rate b{color:var(--teal-bright);font-size:15px;}
+  .video-modal{position:fixed;inset:0;background:rgba(4,14,18,0.82);z-index:200;display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s ease;}
+  .video-modal.open{display:flex;opacity:1;}
+  .video-modal-box{background:var(--navy-deep);border-radius:16px;max-width:720px;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;border:1px solid rgba(255,255,255,0.12);position:relative;color:#cfe0de;text-align:center;padding:20px;transform:scale(.95);transition:transform .25s ease;}
+  .video-modal.open .video-modal-box{transform:scale(1);}
+  .video-modal-close{position:absolute;top:14px;right:16px;color:#fff;font-size:22px;cursor:pointer;opacity:.7;background:none;border:none;}
+  .video-modal-close:hover{opacity:1;}
+
+  /* TRUST STRIP */
+  .trust{padding:36px 0;border-bottom:1px solid var(--paper-line);}
+  .trust-inner{display:flex;align-items:center;gap:34px;flex-wrap:wrap;justify-content:space-between;}
+  .trust-label{font-family:'IBM Plex Mono';font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);white-space:nowrap;}
+  .trust-logos{display:flex;gap:38px;flex-wrap:wrap;align-items:center;opacity:.75;}
+  .trust-logos span{font-family:'Space Grotesk';font-weight:700;font-size:16px;color:var(--ink-soft);}
+
+  .sec-head{max-width:640px;margin-bottom:44px;}
+  .sec-head h2{font-size:clamp(28px,3.2vw,40px);margin:16px 0 14px;font-weight:700;}
+  .sec-head p{font-size:16px;color:var(--ink-soft);line-height:1.6;}
+  .section-pad{padding:88px 0;}
+
+  /* SPLIT FEATURES */
+  .split-toggle{display:flex;gap:10px;margin-bottom:36px;}
+  .toggle-btn{padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--ink-soft);transition:all .2s ease;font-family:'Inter',sans-serif;}
+  .toggle-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .feature-panel{display:none;animation:panelIn .35s ease;}
+  .feature-panel.active{display:block;}
+  @keyframes panelIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+  .feature-layout{display:grid;grid-template-columns:0.9fr 1.1fr;gap:50px;align-items:center;}
+  .receipt{background:#fff;border-radius:4px;padding:28px 26px;box-shadow:0 20px 50px rgba(14,42,56,0.10);font-family:'IBM Plex Mono';font-size:13px;color:var(--ink);position:relative;background-image:repeating-linear-gradient(to bottom,transparent 0 30px,rgba(14,42,56,0.045) 30px 31px);}
+  .receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle,transparent 60%,#fff 61%) 0 0/16px 16px repeat-x;}
+  .receipt::before{top:-6px;}
+  .receipt::after{bottom:-6px;transform:rotate(180deg);}
+  .receipt .r-top{text-align:center;margin-bottom:14px;}
+  .receipt .r-top .name{font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:.02em;}
+  .receipt .r-top .sub{color:var(--ink-soft);font-size:11px;}
+  .receipt hr{border:none;border-top:1px dashed rgba(14,42,56,0.25);margin:10px 0;}
+  .r-line{display:flex;justify-content:space-between;margin:6px 0;font-size:12.5px;}
+  .r-line.total{font-weight:600;font-size:14px;border-top:1px dashed rgba(14,42,56,0.25);padding-top:10px;margin-top:10px;}
+  .r-badge{margin-top:14px;text-align:center;font-size:11px;letter-spacing:.05em;color:var(--teal);background:rgba(18,163,152,0.08);border:1px solid rgba(18,163,152,0.25);border-radius:8px;padding:6px;}
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:26px;}
+  .check-item{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink);}
+  .check-item .tick{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(18,163,152,0.12);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px;}
+  @media(max-width:860px){.feature-layout{grid-template-columns:1fr;}.check-grid{grid-template-columns:1fr;}}
+
+  /* PRODUCT WALKTHROUGH */
+  .flow-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px;}
+  .flow-tab{display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;color:var(--ink-soft);cursor:pointer;transition:all .2s ease;font-family:'Inter',sans-serif;}
+  .flow-tab .fnum{font-family:'IBM Plex Mono';font-size:11px;color:var(--teal);}
+  .flow-tab.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .flow-tab.active .fnum{color:var(--teal-bright);}
+  .device{background:#0E2A38;border-radius:18px;padding:14px;box-shadow:0 30px 60px rgba(14,42,56,0.18);}
+  .device-bar{display:flex;align-items:center;gap:8px;padding:6px 8px 14px;}
+  .device-bar .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.25);}
+  .device-bar .url{flex:1;margin-left:10px;background:rgba(255,255,255,0.06);border-radius:7px;padding:6px 12px;font-family:'IBM Plex Mono';font-size:11.5px;color:#9FB4B8;}
+  .device-screen{background:#fff;border-radius:10px;overflow:hidden;min-height:440px;position:relative;}
+  .flow-panel{display:none;animation:panelIn .3s ease;}
+  .flow-panel.active{display:block;}
+  .scr-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--paper-line);}
+  .scr-top .title{font-weight:700;font-size:15.5px;}
+  .scr-top .title small{display:block;font-weight:400;font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .scr-badge{font-family:'IBM Plex Mono';font-size:11px;background:rgba(18,163,152,0.1);color:var(--teal);padding:5px 11px;border-radius:100px;}
+  .order-body{display:grid;grid-template-columns:1fr 260px;min-height:400px;}
+  .cat-pills{display:flex;gap:8px;padding:14px 22px 0;flex-wrap:wrap;}
+  .cat-pill{font-size:12.5px;padding:6px 14px;border-radius:100px;background:var(--paper);color:var(--ink-soft);font-weight:500;cursor:pointer;transition:all .15s ease;border:none;}
+  .cat-pill.on{background:var(--navy);color:#fff;}
+  .cat-pill:hover:not(.on){background:var(--paper-line);}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 22px;}
+  .menu-item{border:1px solid var(--paper-line);border-radius:10px;padding:10px;cursor:pointer;transition:border-color .15s ease,transform .15s ease;}
+  .menu-item:hover{border-color:var(--teal);transform:translateY(-2px);}
+  .menu-item .thumb{height:52px;border-radius:7px;margin-bottom:8px;}
+  .menu-item .nm{font-size:12.5px;font-weight:600;}
+  .menu-item .pr{font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono';}
+  .order-side{background:var(--paper);border-left:1px solid var(--paper-line);padding:18px;display:flex;flex-direction:column;}
+  .order-side h4{font-size:13px;margin-bottom:4px;}
+  .order-side .tbl{font-size:11.5px;color:var(--ink-soft);margin-bottom:14px;font-family:'IBM Plex Mono';}
+  .cart-line{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:10px;}
+  .cart-line .qty{display:flex;align-items:center;gap:6px;font-family:'IBM Plex Mono';font-size:11px;}
+  .qty span{width:18px;height:18px;border-radius:5px;background:#fff;border:1px solid var(--paper-line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .1s;}
+  .qty span:hover{background:var(--paper-line);}
+  .cart-total{margin-top:auto;border-top:1px dashed var(--paper-line);padding-top:12px;font-size:13px;display:flex;justify-content:space-between;font-weight:700;}
+  .send-btn{margin-top:12px;background:var(--teal);color:#04211D;border:none;padding:11px;border-radius:8px;font-weight:700;font-size:12.5px;cursor:pointer;transition:background .15s ease;font-family:'Inter',sans-serif;}
+  .send-btn:hover{background:var(--teal-bright);}
+  .kds-board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px;}
+  .kds-col h5{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:10px;font-family:'IBM Plex Mono';}
+  .kds-ticket{background:var(--paper);border-radius:10px;padding:12px;margin-bottom:12px;border-left:3px solid var(--teal);transition:transform .15s ease;}
+  .kds-ticket:hover{transform:translateY(-2px);}
+  .kds-ticket.warn{border-left-color:var(--amber);}
+  .kds-ticket .row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px;}
+  .kds-ticket .time{font-family:'IBM Plex Mono';font-size:11px;color:var(--ink-soft);}
+  .kds-ticket ul{margin:0;padding-left:16px;font-size:12px;color:var(--ink-soft);}
+  .kds-ticket .act{margin-top:8px;font-size:11px;font-weight:700;color:var(--teal);cursor:pointer;}
+  .kds-ticket .act:hover{text-decoration:underline;}
+  .pay-body{display:grid;grid-template-columns:1fr 300px;min-height:400px;}
+  .pay-summary{padding:20px 22px;}
+  .pay-summary .r-line{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--paper-line);}
+  .pay-side{background:var(--paper);border-left:1px solid var(--paper-line);padding:20px;}
+  .pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+  .pay-method{background:#fff;border:1px solid var(--paper-line);border-radius:9px;padding:10px;text-align:center;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .15s ease;}
+  .pay-method.on{border-color:var(--teal);background:rgba(18,163,152,0.08);color:var(--teal);}
+  .pay-method:hover:not(.on){border-color:var(--ink-soft);}
+  .pay-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;}
+  .pay-keys span{background:#fff;border:1px solid var(--paper-line);border-radius:7px;text-align:center;padding:8px 0;font-family:'IBM Plex Mono';font-size:12px;cursor:pointer;transition:background .1s;}
+  .pay-keys span:hover{background:var(--paper-line);}
+  .pay-change{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:12px;}
+  .inv-alert{margin:14px 22px 0;background:rgba(242,169,59,0.12);color:#8a5c0e;font-size:12px;padding:9px 14px;border-radius:8px;font-weight:600;}
+  table.inv-table{width:100%;border-collapse:collapse;margin-top:8px;}
+  table.inv-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);padding:10px 22px;border-bottom:1px solid var(--paper-line);}
+  table.inv-table td{padding:11px 22px;font-size:12.5px;border-bottom:1px solid var(--paper-line);}
+  .stock-badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:100px;}
+  .stock-badge.ok{background:rgba(18,163,152,0.12);color:var(--teal);}
+  .stock-badge.low{background:rgba(242,169,59,0.15);color:#8a5c0e;}
+  .stock-badge.out{background:rgba(200,60,60,0.12);color:#B03A3A;}
+  .rep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 22px 0;}
+  .rep-kpi{border:1px solid var(--paper-line);border-radius:10px;padding:12px;}
+  .rep-kpi .k{font-size:11px;color:var(--ink-soft);}
+  .rep-kpi .v{font-family:'IBM Plex Mono';font-size:17px;font-weight:600;margin-top:3px;}
+  .rep-chart{display:flex;align-items:flex-end;gap:10px;height:140px;padding:20px 22px;margin-top:6px;}
+  .rep-chart .bar-wrap{flex:1;text-align:center;}
+  .rep-chart .bar{width:100%;background:linear-gradient(180deg,var(--teal-bright),var(--teal));border-radius:5px 5px 0 0;transition:height .6s cubic-bezier(.22,.68,0,1);height:0;}
+  .rep-chart .bar-lbl{font-size:10px;color:var(--ink-soft);text-align:center;margin-top:6px;font-family:'IBM Plex Mono';}
+  .rep-list{padding:0 22px 20px;}
+  .rep-list .row{display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--paper-line);}
+  @media(max-width:780px){.order-body,.pay-body{grid-template-columns:1fr;}.menu-grid{grid-template-columns:repeat(2,1fr);}.kds-board{grid-template-columns:1fr;}.rep-kpis{grid-template-columns:1fr 1fr;}}
+
+  /* STAT STRIP */
+  .stat-strip{background:var(--navy);color:#fff;border-radius:20px;padding:44px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .stat-item .num{font-family:'IBM Plex Mono';font-size:clamp(26px,3vw,36px);color:var(--teal-bright);font-weight:600;}
+  .stat-item .lbl{font-size:13.5px;color:#B9CACB;margin-top:6px;}
+  @media(max-width:760px){.stat-strip{grid-template-columns:1fr 1fr;}}
+
+  /* ========== COMPLEMENTARY FEATURES — REALISTIC DASHBOARD SCREENS ========== */
+  .comp-features{padding:100px 0;background:var(--paper);position:relative;overflow:hidden;}
+  .comp-features .sec-head{text-align:center;margin-left:auto;margin-right:auto;}
+
+  .comp-grid{display:grid;grid-template-columns:1fr;gap:60px;}
+  .comp-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .comp-row:nth-child(even){direction:rtl;}
+  .comp-row:nth-child(even)>*{direction:ltr;}
+
+  .comp-text .comp-num{font-family:'IBM Plex Mono';font-size:11px;color:var(--teal);letter-spacing:.06em;margin-bottom:10px;display:block;}
+  .comp-text h3{font-size:clamp(22px,2.6vw,28px);font-weight:700;margin-bottom:12px;line-height:1.25;}
+  .comp-text p{font-size:15px;color:var(--ink-soft);line-height:1.65;margin-bottom:22px;}
+  .comp-text .comp-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+  /* Dashboard Screenshot Container */
+  .dash-screen{
+    border-radius:14px;overflow:hidden;box-shadow:0 24px 56px rgba(14,42,56,0.18),0 0 0 1px rgba(14,42,56,0.08);
+    background:#0C1E28;position:relative;
+  }
+  .dash-screen .ds-bar{
+    height:36px;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex;align-items:center;padding:0 14px;gap:7px;
+  }
+  .dash-screen .ds-bar .dsd{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.15);}
+  .dash-screen .ds-bar .dsd:first-child{background:rgba(200,60,60,0.5);}
+  .dash-screen .ds-bar .dsd:nth-child(2){background:rgba(242,169,59,0.5);}
+  .dash-screen .ds-bar .dsd:nth-child(3){background:rgba(18,163,152,0.5);}
+  .dash-screen .ds-bar .ds-title{flex:1;text-align:center;font-size:11px;color:rgba(255,255,255,0.3);font-family:'IBM Plex Mono';margin-right:40px;}
+  .ds-body{padding:16px;}
+
+  /* Dashboard 1: Sales */
+  .ds-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+  .ds-kpi{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;}
+  .ds-kpi .dk-label{font-size:10px;color:#6E8489;text-transform:uppercase;letter-spacing:.04em;}
+  .ds-kpi .dk-val{font-family:'IBM Plex Mono';font-size:18px;font-weight:600;color:#fff;margin-top:2px;}
+  .ds-kpi .dk-val .dk-green{color:var(--teal-bright);}
+  .ds-kpi .dk-change{font-size:9.5px;color:var(--teal-bright);margin-top:2px;display:flex;align-items:center;gap:3px;}
+  .ds-section-title{font-size:11px;color:#6E8489;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;font-family:'IBM Plex Mono';}
+  .ds-chart-area{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:14px;margin-bottom:14px;}
+  .ds-bar-chart{display:flex;align-items:flex-end;gap:6px;height:90px;}
+  .ds-bar-chart .dbc{flex:1;border-radius:3px 3px 0 0;transition:height .8s cubic-bezier(.22,.68,0,1);position:relative;}
+  .ds-bar-chart .dbc::after{content:attr(data-v);position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:8px;color:rgba(255,255,255,0.4);font-family:'IBM Plex Mono';white-space:nowrap;}
+  .ds-bar-labels{display:flex;gap:6px;margin-top:6px;}
+  .ds-bar-labels span{flex:1;text-align:center;font-size:8.5px;color:#6E8489;font-family:'IBM Plex Mono';}
+  .ds-table{width:100%;border-collapse:collapse;}
+  .ds-table th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:#6E8489;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);font-weight:500;}
+  .ds-table td{padding:7px 8px;font-size:11.5px;color:#C4D2D6;border-bottom:1px solid rgba(255,255,255,0.04);}
+  .ds-table .ds-bar-inline{height:6px;border-radius:3px;background:var(--teal);opacity:0.7;}
+
+  /* Dashboard 2: Desk Management */
+  .ds-floor{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+  .ds-table-card{border-radius:8px;padding:10px 8px;text-align:center;border:1px solid rgba(255,255,255,0.08);transition:transform .15s ease;cursor:pointer;position:relative;}
+  .ds-table-card:hover{transform:scale(1.04);}
+  .ds-table-card .dtc-name{font-size:11px;font-weight:700;color:#fff;margin-bottom:3px;}
+  .ds-table-card .dtc-info{font-size:9px;color:#6E8489;}
+  .ds-table-card .dtc-status{font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:100px;display:inline-block;margin-top:4px;}
+  .ds-table-card.free{background:rgba(18,163,152,0.12);border-color:rgba(18,163,152,0.25);}
+  .ds-table-card.free .dtc-status{background:rgba(18,163,152,0.2);color:var(--teal-bright);}
+  .ds-table-card.occupied{background:rgba(242,169,59,0.10);border-color:rgba(242,169,59,0.25);}
+  .ds-table-card.occupied .dtc-status{background:rgba(242,169,59,0.2);color:var(--amber);}
+  .ds-table-card.reserved{background:rgba(200,60,60,0.08);border-color:rgba(200,60,60,0.2);}
+  .ds-table-card.reserved .dtc-status{background:rgba(200,60,60,0.15);color:var(--red);}
+  .ds-legend{display:flex;gap:16px;margin-bottom:14px;}
+  .ds-legend span{display:flex;align-items:center;gap:5px;font-size:10px;color:#8FA6AD;}
+  .ds-legend .dl-dot{width:8px;height:8px;border-radius:3px;flex:none;}
+  .ds-detail-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:12px;}
+  .ds-detail-card .ddc-title{font-size:12px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .ds-detail-card .ddc-row{display:flex;justify-content:space-between;font-size:11px;color:#8FA6AD;padding:3px 0;}
+  .ds-detail-card .ddc-btns{display:flex;gap:6px;margin-top:10px;}
+  .ds-detail-card .ddc-btn{padding:5px 12px;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+  .ds-detail-card .ddc-btn.primary{background:var(--teal);color:#04211D;}
+  .ds-detail-card .ddc-btn.secondary{background:rgba(255,255,255,0.08);color:#C4D2D6;}
+
+  /* Dashboard 3: Customer Recording */
+  .ds-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:8px;padding:8px 12px;margin-bottom:14px;}
+  .ds-search .ds-search-icon{color:#6E8489;font-size:13px;flex:none;}
+  .ds-search span{font-size:12px;color:#6E8489;}
+  .ds-cust-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+  .ds-cust{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:10px 12px;transition:background .15s ease;cursor:pointer;}
+  .ds-cust:hover{background:rgba(255,255,255,0.06);}
+  .ds-cust .dc-avatar{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;}
+  .ds-cust .dc-info{flex:1;}
+  .ds-cust .dc-name{font-size:12px;font-weight:600;color:#fff;}
+  .ds-cust .dc-sub{font-size:10px;color:#6E8489;margin-top:1px;}
+  .ds-cust .dc-stats{text-align:right;}
+  .ds-cust .dc-visits{font-family:'IBM Plex Mono';font-size:13px;font-weight:600;color:#fff;}
+  .ds-cust .dc-spend{font-size:9.5px;color:#6E8489;}
+  .ds-cust .dc-vip{font-size:8px;font-weight:700;color:var(--amber);background:rgba(242,169,59,0.15);padding:2px 7px;border-radius:100px;margin-left:6px;}
+  .ds-cust-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;border-top:1px solid rgba(255,255,255,0.08);font-size:10.5px;color:#6E8489;font-family:'IBM Plex Mono';}
+  .ds-cust-footer .dc-total{color:var(--teal-bright);font-weight:600;}
+
+  @media(max-width:900px){
+    .comp-row,.comp-row:nth-child(even){grid-template-columns:1fr;direction:ltr;}
+  }
+
+  /* ========== READY TO TRANSFORM — FULL DASHBOARD ========== */
+  .ready-section{padding:0 0 88px;}
+  .ready-outer{margin:0 28px;}
+  .ready-inner{
+    background:linear-gradient(135deg,#0E2A38 0%,#123B4C 50%,#0E2A38 100%);
+    border-radius:24px;overflow:hidden;position:relative;
+    display:grid;grid-template-columns:420px 1fr;
+    min-height:620px;
+  }
+  .ready-inner::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(31,214,196,0.12),transparent 70%);top:-160px;left:-80px;pointer-events:none;}
+
+  .ready-left{padding:56px 44px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+  .ready-left h2{font-size:clamp(26px,3.2vw,38px);color:#fff;font-weight:700;line-height:1.1;margin-bottom:16px;}
+  .ready-left p{color:#B9CACB;font-size:15.5px;line-height:1.65;margin-bottom:30px;max-width:360px;}
+  .ready-left .ready-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* Full Admin Dashboard */
+  .ready-dashboard-wrap{position:relative;z-index:2;background:#F4F2EC;border-radius:0 24px 24px 0;overflow:hidden;display:flex;flex-direction:column;}
+  .rd-topbar{
+    height:44px;background:#fff;border-bottom:1px solid var(--paper-line);
+    display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;
+  }
+  .rd-topbar .rt-search{flex:1;background:var(--paper);border:1px solid var(--paper-line);border-radius:7px;padding:6px 12px;font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;}
+  .rd-topbar .rt-icon{width:28px;height:28px;border-radius:6px;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft);cursor:pointer;position:relative;}
+  .rd-topbar .rt-icon .notif-dot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--red);}
+  .rd-topbar .rt-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+  .rd-main{display:flex;flex:1;overflow:hidden;}
+
+  .rd-sidebar{width:160px;background:#fff;border-right:1px solid var(--paper-line);padding:14px 0;flex-shrink:0;}
+  .rd-sidebar .rs-item{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:12px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:all .15s ease;border-left:3px solid transparent;}
+  .rd-sidebar .rs-item:hover{color:var(--ink);background:var(--paper);}
+  .rd-sidebar .rs-item.active{color:var(--teal);background:rgba(18,163,152,0.06);border-left-color:var(--teal);}
+  .rd-sidebar .rs-item .rs-icon{width:18px;text-align:center;font-size:13px;flex:none;}
+
+  .rd-content{flex:1;padding:18px;overflow-y:auto;background:var(--paper);}
+  .rd-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+  .rd-kpi-card{background:#fff;border:1px solid var(--paper-line);border-radius:10px;padding:14px;position:relative;overflow:hidden;}
+  .rd-kpi-card .rkc-label{font-size:11px;color:var(--ink-soft);margin-bottom:4px;}
+  .rd-kpi-card .rkc-val{font-family:'IBM Plex Mono';font-size:22px;font-weight:600;color:var(--ink);}
+  .rd-kpi-card .rkc-val .rkc-green{color:var(--teal);}
+  .rd-kpi-card .rkc-change{font-size:10px;color:var(--teal);margin-top:2px;font-weight:600;display:flex;align-items:center;gap:2px;}
+  .rd-kpi-card .rkc-accent{position:absolute;top:-8px;right:-8px;width:40px;height:40px;border-radius:50%;opacity:0.08;}
+  .rd-kpi-card:nth-child(1) .rkc-accent{background:var(--teal);}
+  .rd-kpi-card:nth-child(2) .rkc-accent{background:var(--navy);}
+  .rd-kpi-card:nth-child(3) .rkc-accent{background:var(--amber);}
+  .rd-kpi-card:nth-child(4) .rkc-accent{background:var(--red);}
+
+  .rd-charts-row{display:grid;grid-template-columns:1fr 240px;gap:12px;margin-bottom:16px;}
+  .rd-chart-card{background:#fff;border:1px solid var(--paper-line);border-radius:10px;padding:14px;}
+  .rd-chart-card .rcc-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+  .rd-chart-card .rcc-title .rcc-badge{font-family:'IBM Plex Mono';font-size:9.5px;background:rgba(18,163,152,0.1);color:var(--teal);padding:3px 8px;border-radius:100px;font-weight:500;}
+  .rd-bar-chart{display:flex;align-items:flex-end;gap:8px;height:110px;}
+  .rd-bar-chart .rbc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .rd-bar-chart .rbc-bar{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--teal-bright),var(--teal));transition:height .8s cubic-bezier(.22,.68,0,1);}
+  .rd-bar-chart .rbc-val{font-family:'IBM Plex Mono';font-size:8.5px;color:var(--ink-soft);}
+  .rd-bar-chart .rbc-lbl{font-size:9.5px;color:var(--ink-soft);margin-top:2px;}
+
+  .rd-donut-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;}
+  .rd-donut{width:100px;height:100px;border-radius:50%;position:relative;background:conic-gradient(var(--teal) 0% 54%,var(--paper-line) 54% 100%);display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .rd-donut::after{content:"54%";font-family:'IBM Plex Mono';font-size:18px;font-weight:700;color:var(--ink);width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--paper-line);}
+  .rd-donut-legend{display:flex;flex-direction:column;gap:6px;width:100%;}
+  .rd-donut-legend .rdl-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft);}
+  .rd-donut-legend .rdl-dot{width:8px;height:8px;border-radius:3px;flex:none;}
+
+  .rd-orders-card{background:#fff;border:1px solid var(--paper-line);border-radius:10px;padding:14px;}
+  .rd-orders-card .rcc-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:10px;}
+  .rd-order-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px dashed var(--paper-line);font-size:12px;}
+  .rd-order-row:last-child{border-bottom:none;}
+  .rd-order-row .ror-id{font-family:'IBM Plex Mono';font-weight:600;color:var(--ink);width:70px;}
+  .rd-order-row .ror-type{flex:1;color:var(--ink-soft);}
+  .rd-order-row .ror-amount{font-family:'IBM Plex Mono';font-weight:600;width:80px;text-align:right;}
+  .rd-order-row .ror-status{width:60px;text-align:right;font-size:10px;font-weight:600;padding:2px 8px;border-radius:100px;}
+  .rd-order-row .ror-status.done{background:rgba(18,163,152,0.1);color:var(--teal);}
+  .rd-order-row .ror-status.pending{background:rgba(242,169,59,0.1);color:#8a5c0e;}
+
+  @media(max-width:1000px){
+    .ready-outer{margin:0 16px;}
+    .ready-inner{grid-template-columns:1fr;min-height:auto;}
+    .ready-dashboard-wrap{border-radius:0 0 24px 24px;min-height:480px;}
+    .rd-sidebar{width:50px;padding:10px 0;}
+    .rd-sidebar .rs-item{padding:10px 0;justify-content:center;border-left:none;border-bottom:3px solid transparent;font-size:0;}
+    .rd-sidebar .rs-item .rs-icon{width:auto;}
+    .rd-sidebar .rs-item span:last-child{display:none;}
+    .rd-kpi-row{grid-template-columns:1fr 1fr;}
+    .rd-charts-row{grid-template-columns:1fr;}
+  }
+  @media(max-width:600px){
+    .ready-left{padding:36px 24px 28px;}
+    .rd-kpi-row{grid-template-columns:1fr 1fr;}
+  }
+
+  /* INTEGRATIONS */
+  .integ-layout{display:grid;grid-template-columns:0.9fr 1.1fr;gap:50px;}
+  .integ-list{display:flex;flex-direction:column;}
+  .integ-row{display:flex;justify-content:space-between;align-items:center;padding:20px 4px;border-bottom:1px solid var(--paper-line);cursor:pointer;transition:padding-left .2s ease;}
+  .integ-row:hover{padding-left:8px;}
+  .integ-row .name{font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;}
+  .integ-row .name .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  .integ-row .plus{font-family:'IBM Plex Mono';color:var(--ink-soft);font-size:18px;transition:transform .2s ease;}
+  .integ-row.open .plus{transform:rotate(45deg);}
+  .integ-detail{font-size:14px;color:var(--ink-soft);line-height:1.6;max-width:420px;padding:0 4px 18px;display:none;animation:panelIn .25s ease;}
+  .integ-detail.open{display:block;}
+  .integ-visual{border-radius:16px;overflow:hidden;position:relative;min-height:420px;background:linear-gradient(160deg,#123B4C,#0E2A38);}
+  .integ-visual .card{position:absolute;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,0.25);font-family:'IBM Plex Mono';font-size:12.5px;width:210px;transition:transform .3s ease;}
+  .integ-visual:hover .card1{transform:translateY(-4px);}
+  .integ-visual:hover .card2{transform:translateY(4px);}
+  .card1{top:36px;left:30px;}
+  .card2{bottom:40px;right:24px;}
+  .card .k{color:var(--ink-soft);font-size:11px;}
+  .card .v{font-weight:600;font-size:15px;margin-top:2px;}
+  .integ-visual .fbr-tag{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:14px 26px;border-radius:100px;font-family:'Space Grotesk';font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;animation:tagPulse 3s ease-in-out infinite;}
+  @keyframes tagPulse{0%,100%{box-shadow:0 0 0 0 rgba(31,214,196,0);}50%{box-shadow:0 0 0 8px rgba(31,214,196,0.12);}}
+  @media(max-width:860px){.integ-layout{grid-template-columns:1fr;}.integ-visual{min-height:280px;}}
+
+  /* CTA BANNER */
+  .cta-banner{background:linear-gradient(120deg,#0E2A38,#123B4C 60%,#0E2A38);border-radius:22px;padding:56px 48px;color:#fff;text-align:center;position:relative;overflow:hidden;}
+  .cta-banner::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(31,214,196,0.18),transparent 70%);top:-160px;left:-100px;}
+  .cta-banner h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px;position:relative;}
+  .cta-banner p{color:#C4D2D6;max-width:480px;margin:0 auto 26px;font-size:15.5px;position:relative;}
+
+  /* TESTIMONIAL */
+  .testi{background:#fff;border:1px solid var(--paper-line);border-radius:18px;padding:44px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;}
+  .testi .quote-mark{font-family:'Space Grotesk';font-size:60px;color:var(--teal);line-height:1;}
+  .testi p{font-size:19px;line-height:1.55;font-weight:500;color:var(--navy);margin-bottom:16px;}
+  .testi .who{font-size:14px;color:var(--ink-soft);}
+  .testi .who b{color:var(--ink);}
+  @media(max-width:700px){.testi{grid-template-columns:1fr;text-align:left;}.testi .quote-mark{display:none;}}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--paper-line);padding:22px 0;cursor:pointer;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:16.5px;user-select:none;}
+  .faq-q .ic{font-family:'IBM Plex Mono';color:var(--teal);font-size:20px;transition:transform .25s ease;flex:none;margin-left:16px;}
+  .faq-item.open .faq-q .ic{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;font-size:14.5px;color:var(--ink-soft);line-height:1.6;transition:max-height .3s ease,padding .3s ease;}
+  .faq-item.open .faq-a{max-height:200px;padding-top:12px;}
+
+  /* FBR STRIP */
+  .fbr-strip{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;background:#fff;border:1px solid var(--paper-line);border-radius:16px;padding:26px 34px;}
+  .fbr-strip .left{display:flex;align-items:center;gap:16px;}
+  .fbr-icon{width:52px;height:52px;border-radius:12px;background:rgba(242,169,59,0.14);color:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:15px;}
+
+  /* FOOTER */
+  footer{background:var(--navy-deep);color:#B9CACB;padding:70px 0 0;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .foot-brand .logo{color:#fff;}
+  .foot-brand p{font-size:14px;line-height:1.6;margin-top:14px;max-width:280px;color:#8FA6AD;}
+  .foot-col h4{font-family:'IBM Plex Mono';font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6E8489;margin-bottom:16px;}
+  .foot-col a{display:block;font-size:14.5px;margin-bottom:11px;color:#C4D2D6;transition:color .15s;}
+  .foot-col a:hover{color:#fff;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-size:13px;color:#6E8489;flex-wrap:wrap;gap:10px;}
+  .wordmark{font-family:'Space Grotesk';font-weight:700;font-size:clamp(60px,14vw,180px);text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.14);letter-spacing:-.03em;padding:0 0 10px;line-height:1;}
+  @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;z-index:300;box-shadow:0 12px 36px rgba(0,0,0,0.3);opacity:0;transition:all .3s ease;pointer-events:none;display:flex;align-items:center;gap:10px;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  .toast .toast-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-bright);flex:none;}
+
+  /* ========== SLIDE-IN FORM PANEL ========== */
+  .form-overlay{position:fixed;inset:0;background:rgba(8,26,36,0.6);z-index:150;display:none;opacity:0;transition:opacity .3s ease;backdrop-filter:blur(4px);}
+  .form-overlay.open{display:block;opacity:1;}
+  .form-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100vw;background:#fff;z-index:151;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,.68,0,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,0.2);}
+  .form-panel.open{transform:translateX(0);}
+  .form-panel-header{padding:24px 28px 20px;border-bottom:1px solid var(--paper-line);display:flex;justify-content:space-between;align-items:flex-start;}
+  .form-panel-header h3{font-size:22px;font-weight:700;}
+  .form-panel-header p{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  .form-panel-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink-soft);padding:4px;transition:color .15s;}
+  .form-panel-close:hover{color:var(--ink);}
+  .form-panel-body{flex:1;overflow-y:auto;padding:24px 28px;}
+  .fp-group{margin-bottom:16px;}
+  .fp-group label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
+  .fp-group input,.fp-group select,.fp-group textarea{width:100%;padding:12px 14px;border-radius:9px;border:1px solid var(--paper-line);font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);transition:border-color .2s ease;background:#fff;outline:none;}
+  .fp-group input:focus,.fp-group select:focus,.fp-group textarea:focus{border-color:var(--teal);}
+  .fp-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234C5F68' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+  .fp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .fp-note{font-size:11px;color:var(--ink-soft);font-family:'IBM Plex Mono';margin-top:16px;display:flex;align-items:center;gap:6px;}
+  .form-panel-footer{padding:18px 28px 24px;border-top:1px solid var(--paper-line);display:flex;flex-direction:column;gap:10px;}
+  .form-success-state{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 28px;flex:1;}
+  .form-success-state.show{display:flex;}
+  .form-success-state .fss-circle{width:64px;height:64px;border-radius:50%;background:rgba(18,163,152,0.1);border:2px solid var(--teal);color:var(--teal);font-size:28px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .form-success-state h3{font-size:20px;margin-bottom:8px;}
+  .form-success-state p{font-size:14px;color:var(--ink-soft);max-width:280px;}
+  @media(max-width:500px){.fp-row{grid-template-columns:1fr;}.form-panel{width:100vw;}}
+
+  /* FLOATING REQUEST BUTTON */
+  .float-request{position:fixed;bottom:28px;right:28px;z-index:100;display:flex;align-items:center;gap:10px;background:var(--teal);color:#04211D;padding:14px 22px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;border:none;font-family:'Inter',sans-serif;box-shadow:0 8px 28px rgba(18,163,152,0.35);transition:transform .2s ease,box-shadow .2s ease,background .2s ease;animation:floatPulse 3s ease-in-out infinite;}
+  .float-request:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(18,163,152,0.45);background:var(--teal-bright);}
+  .float-request .fr-icon{width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;font-size:15px;}
+  @keyframes floatPulse{0%,100%{box-shadow:0 8px 28px rgba(18,163,152,0.35);}50%{box-shadow:0 8px 28px rgba(18,163,152,0.35),0 0 0 6px rgba(18,163,152,0.10);}}
+  @media(max-width:600px){.float-request{bottom:18px;right:18px;padding:12px 18px;font-size:13px;}.float-request .fr-text-full{display:none;}.float-request .fr-text-short{display:inline;}}
+  @media(min-width:601px){.float-request .fr-text-short{display:none;}}
+
+  body::before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}.funnel-steps{grid-template-columns:1fr;gap:10px;}.funnel-arrow{display:none;}.stat-strip{grid-template-columns:1fr 1fr;}.cta-banner{padding:40px 24px;}}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg"></span></div>
+
+<!-- FLOATING REQUEST BUTTON -->
+<button class="float-request" onclick="openFormPanel()">
+  <span class="fr-icon">✉</span>
+  <span class="fr-text-full">Request a Demo</span>
+  <span class="fr-text-short">Demo</span>
+</button>
+
+<!-- ========== SLIDE-IN FORM PANEL ========== -->
+<div class="form-overlay" id="formOverlay" onclick="closeFormPanel()"></div>
+<div class="form-panel" id="formPanel">
+  <div class="form-panel-header">
+    <div><h3>Get Started</h3><p>We'll set up your free trial within hours.</p></div>
+    <button class="form-panel-close" onclick="closeFormPanel()">✕</button>
+  </div>
+  <form id="demoForm" onsubmit="handleFormSubmit(event)">
+    <div class="form-panel-body" id="formBody">
+      <div class="fp-row">
+        <div class="fp-group"><label>First Name *</label><input type="text" name="firstName" required></div>
+        <div class="fp-group"><label>Last Name</label><input type="text" name="lastName"></div>
+      </div>
+      <div class="fp-row">
+        <div class="fp-group"><label>Email *</label><input type="email" name="email" required></div>
+        <div class="fp-group"><label>Phone *</label><input type="tel" name="phone" required></div>
+      </div>
+      <div class="fp-row">
+        <div class="fp-group"><label>Business Type *</label>
+          <select name="businessType" required>
+            <option value="" disabled selected>Select type</option>
+            <option value="restaurant">Restaurant / Café</option>
+            <option value="retail">Retail Shop</option>
+            <option value="bakery">Bakery / Sweet Shop</option>
+            <option value="pharmacy">Pharmacy</option>
+            <option value="supermarket">Supermarket / Grocery</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="fp-group"><label>City</label>
+          <select name="city">
+            <option value="" disabled selected>Select city</option>
+            <option value="karachi">Karachi</option>
+            <option value="lahore">Lahore</option>
+            <option value="islamabad">Islamabad</option>
+            <option value="rawalpindi">Rawalpindi</option>
+            <option value="faisalabad">Faisalabad</option>
+            <option value="multan">Multan</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="fp-group"><label>Tell us about your needs</label><textarea name="message" rows="4" placeholder="What does your business need from a POS system?"></textarea></div>
+    </div>
+    <div class="form-panel-footer" id="formFooter">
+      <button type="submit" class="btn btn-primary" style="width:100%;">Start Free Trial</button>
+      <button type="button" class="btn btn-outline" style="width:100%;" onclick="document.querySelector('#demoForm [name=message]').value='I would like to book a live demo session.';document.querySelector('#demoForm [name=message]').focus();">Book a Demo Instead</button>
+      <div class="fp-note">🔒 No credit card · 14 days free · Setup in hours</div>
+    </div>
+  </form>
+  <div class="form-success-state" id="formSuccess">
+    <div class="fss-circle">✓</div>
+    <h3>Request Received!</h3>
+    <p>Our team will reach out within 2 business hours to set up your free trial.</p>
+    <button class="btn btn-dark" style="margin-top:24px;" onclick="resetForm()">Submit Another Request</button>
+  </div>
+</div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark"></span>CiSePOS</div>
+    <div class="nav-links">
+      <a href="#workflow">Workflow</a>
+      <a href="#features">Restaurant POS</a>
+      <a href="#retail">Retail POS</a>
+      <a href="#complementary">Features</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <span class="tel">+92 21 3455 8785</span>
+      <a href="#" class="btn btn-dark" style="padding:10px 20px;font-size:14px;" onclick="event.preventDefault();openFormPanel()">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#workflow" onclick="closeMobile()">Workflow</a>
+  <a href="#features" onclick="closeMobile()">Restaurant POS</a>
+  <a href="#retail" onclick="closeMobile()">Retail POS</a>
+  <a href="#complementary" onclick="closeMobile()">Features</a>
+  <a href="#integrations" onclick="closeMobile()">Integrations</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <span class="mobile-tel">+92 21 3455 8785</span>
+  <a href="#" class="btn btn-primary" onclick="event.preventDefault();closeMobile();openFormPanel();" style="margin-top:8px;">Get Started</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">POS Software Built for Pakistan</span>
+      <h1>One register for<br>every sale, <em>every store.</em></h1>
+      <p class="sub">CiSePOS runs the counter, the kitchen and the back office for retail shops and restaurants across Karachi, Lahore and Islamabad — with built-in FBR integration so tax filing stops being a separate job.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" onclick="event.preventDefault();openFormPanel()">Start 14-Day Free Trial</a>
+        <a href="#" class="btn btn-ghost" onclick="openVideo(event)">▶ Watch 2-min demo</a>
+      </div>
+      <div class="hero-meta"><span>No card required</span><span>FBR authorized</span><span>Setup in a day</span></div>
+    </div>
+    <div class="funnel-card">
+      <div class="video-frame" onclick="openVideo(event)">
+        <div class="glow"></div>
+        <span class="play-btn"></span>
+        <span class="video-caption">See CiSePOS ring up a sale — 1:58</span>
+      </div>
+      <div class="funnel-steps">
+        <div class="funnel-step lit"><span class="num">01</span><span class="lbl">Watch the demo</span></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step"><span class="num">02</span><span class="lbl">Start free trial</span></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step"><span class="num">03</span><span class="lbl">Go live same day</span></div>
+      </div>
+      <div class="funnel-rate"><span>Demo → trial conversion</span><b>68%</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-box">
+    <button class="video-modal-close" onclick="closeVideo()">✕</button>
+    <span class="play-btn" style="background:rgba(255,255,255,0.12);"></span>
+    <p style="font-size:14px;max-width:360px;">Product walkthrough video goes here.</p>
+  </div>
+</div>
+
+<section class="trust">
+  <div class="wrap trust-inner">
+    <span class="trust-label">Trusted by 500+ businesses</span>
+    <div class="trust-logos"><span>Liberty Books</span><span>ICI Retail</span><span>KAAF International</span><span>Blue Ribbon Bakers</span><span>Texas</span></div>
+  </div>
+</section>
+
+<!-- PRODUCT WALKTHROUGH -->
+<section class="section-pad" id="workflow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How It Actually Works</span>
+      <h2>Five screens, one till — from order to report.</h2>
+      <p>This is the workflow your staff will actually use: take the order, fire it to the kitchen, take payment, watch stock update, and see the numbers roll in.</p>
+    </div>
+    <div class="flow-tabs reveal">
+      <div class="flow-tab active" onclick="showFlow('order',this)"><span class="fnum">01</span>Order Taking</div>
+      <div class="flow-tab" onclick="showFlow('kitchen',this)"><span class="fnum">02</span>Kitchen Display</div>
+      <div class="flow-tab" onclick="showFlow('payment',this)"><span class="fnum">03</span>Payment</div>
+      <div class="flow-tab" onclick="showFlow('inventory',this)"><span class="fnum">04</span>Inventory</div>
+      <div class="flow-tab" onclick="showFlow('reports',this)"><span class="fnum">05</span>Reporting</div>
+    </div>
+    <div class="device reveal">
+      <div class="device-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="deviceUrl">app.cisepos.com/orders/table-4</span></div>
+      <div class="device-screen">
+        <div class="flow-panel active" id="flow-order">
+          <div class="scr-top"><div class="title">Table 4 <small>Dine-in · Order #4821</small></div><span class="scr-badge">SYNCING</span></div>
+          <div class="order-body">
+            <div>
+              <div class="cat-pills"><span class="cat-pill on">All</span><span class="cat-pill">Starters</span><span class="cat-pill">Mains</span><span class="cat-pill">BBQ</span><span class="cat-pill">Drinks</span><span class="cat-pill">Desserts</span></div>
+              <div class="menu-grid">
+                <div class="menu-item" onclick="addToCart(this)"><div class="thumb" style="background:#F4C77E;"></div><div class="nm">Chicken Karahi</div><div class="pr">Rs. 800</div></div>
+                <div class="menu-item" onclick="addToCart(this)"><div class="thumb" style="background:#E28C7C;"></div><div class="nm">Seekh Kabab</div><div class="pr">Rs. 350</div></div>
+                <div class="menu-item" onclick="addToCart(this)"><div class="thumb" style="background:#C7DCC7;"></div><div class="nm">Garlic Naan</div><div class="pr">Rs. 80</div></div>
+                <div class="menu-item" onclick="addToCart(this)"><div class="thumb" style="background:#8FBFC7;"></div><div class="nm">Mint Cooler</div><div class="pr">Rs. 220</div></div>
+                <div class="menu-item" onclick="addToCart(this)"><div class="thumb" style="background:#D8C08F;"></div><div class="nm">Chapli Kabab</div><div class="pr">Rs. 420</div></div>
+                <div class="menu-item" onclick="addToCart(this)"><div class="thumb" style="background:#B9A6D1;"></div><div class="nm">Kheer</div><div class="pr">Rs. 180</div></div>
+              </div>
+            </div>
+            <div class="order-side">
+              <h4>Order Summary</h4><div class="tbl">TABLE 4 · 4 GUESTS</div>
+              <div id="cartItems">
+                <div class="cart-line"><span>2x Chicken Karahi</span><span>1,600</span></div>
+                <div class="cart-line"><span class="qty"><span onclick="changeQty(-1)">−</span><span id="naanQty">4</span><span onclick="changeQty(1)">+</span></span><span>Garlic Naan · <span id="naanSub">320</span></span></div>
+                <div class="cart-line"><span>Shift discount</span><span>−150</span></div>
+              </div>
+              <div class="cart-total"><span>Total</span><span>Rs. <span id="cartTotal">1,770</span></span></div>
+              <button class="send-btn" onclick="showFlow('kitchen',document.querySelectorAll('.flow-tab')[1]);showToast('Order sent to kitchen!')">Send to Kitchen →</button>
+            </div>
+          </div>
+        </div>
+        <div class="flow-panel" id="flow-kitchen">
+          <div class="scr-top"><div class="title">Kitchen Display <small>Live · 3 stations</small></div><span class="scr-badge">6 ORDERS</span></div>
+          <div class="kds-board">
+            <div class="kds-col"><h5>New</h5>
+              <div class="kds-ticket warn"><div class="row"><span>Table 4</span><span class="time">00:42</span></div><ul><li>2x Chicken Karahi</li><li>4x Garlic Naan</li></ul><div class="act" onclick="moveTicket(this,'preparing')">Start preparing</div></div>
+              <div class="kds-ticket warn"><div class="row"><span>Table 9</span><span class="time">00:10</span></div><ul><li>1x Chapli Kabab</li></ul><div class="act" onclick="moveTicket(this,'preparing')">Start preparing</div></div>
+            </div>
+            <div class="kds-col" id="kdsPreparing"><h5>Preparing</h5>
+              <div class="kds-ticket"><div class="row"><span>Table 2</span><span class="time">04:15</span></div><ul><li>3x Seekh Kabab</li><li>2x Mint Cooler</li></ul><div class="act" onclick="moveTicket(this,'ready')">Mark ready</div></div>
+              <div class="kds-ticket"><div class="row"><span>Takeaway #55</span><span class="time">02:37</span></div><ul><li>1x Kheer</li></ul><div class="act" onclick="moveTicket(this,'ready')">Mark ready</div></div>
+            </div>
+            <div class="kds-col" id="kdsReady"><h5>Ready</h5>
+              <div class="kds-ticket"><div class="row"><span>Table 6</span><span class="time">00:58</span></div><ul><li>2x Chicken Karahi</li></ul><div class="act" onclick="this.closest('.kds-ticket').remove();showToast('Served')">Served</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-panel" id="flow-payment">
+          <div class="scr-top"><div class="title">Checkout <small>Table 4 · #4821</small></div><span class="scr-badge">FBR READY</span></div>
+          <div class="pay-body">
+            <div class="pay-summary">
+              <div class="r-line"><span>2x Chicken Karahi</span><span>1,600</span></div>
+              <div class="r-line"><span>4x Garlic Naan</span><span>320</span></div>
+              <div class="r-line"><span>Shift discount</span><span>−150</span></div>
+              <div class="r-line"><span>FBR sales tax</span><span>282</span></div>
+              <div class="r-line" style="font-weight:700;border-bottom:none;"><span>Total Due</span><span>Rs. 2,052</span></div>
+            </div>
+            <div class="pay-side">
+              <div class="pay-methods"><div class="pay-method on" onclick="selectPay(this)">Cash</div><div class="pay-method" onclick="selectPay(this)">Card</div><div class="pay-method" onclick="selectPay(this)">JazzCash</div><div class="pay-method" onclick="selectPay(this)">Split</div></div>
+              <div style="font-family:'IBM Plex Mono';font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Amount received:</div>
+              <div style="font-family:'IBM Plex Mono';font-size:28px;font-weight:700;margin-bottom:14px;">2,500</div>
+              <div class="pay-keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+              <div class="pay-change"><span>Change due</span><span>Rs. 448</span></div>
+              <button class="send-btn" onclick="showFlow('inventory',document.querySelectorAll('.flow-tab')[3]);showToast('Payment complete')">Complete & Print →</button>
+            </div>
+          </div>
+        </div>
+        <div class="flow-panel" id="flow-inventory">
+          <div class="scr-top"><div class="title">Inventory <small>Main Branch</small></div><span class="scr-badge">AUTO-UPDATED</span></div>
+          <div class="inv-alert">⚠ 2 items below reorder level</div>
+          <table class="inv-table"><tr><th>Item</th><th>SKU</th><th>Stock</th><th>Reorder</th><th>Status</th></tr>
+            <tr><td>Chicken (kg)</td><td>MEA-014</td><td>6 kg</td><td>10 kg</td><td><span class="stock-badge low">Low</span></td></tr>
+            <tr><td>Naan Flour (kg)</td><td>GRN-002</td><td>38 kg</td><td>15 kg</td><td><span class="stock-badge ok">In Stock</span></td></tr>
+            <tr><td>Mint Syrup (ltr)</td><td>BEV-021</td><td>0 ltr</td><td>5 ltr</td><td><span class="stock-badge out">Out</span></td></tr>
+            <tr><td>Rice Basmati (kg)</td><td>GRN-009</td><td>52 kg</td><td>20 kg</td><td><span class="stock-badge ok">In Stock</span></td></tr>
+          </table>
+        </div>
+        <div class="flow-panel" id="flow-reports">
+          <div class="scr-top"><div class="title">Reports <small>Today · All branches</small></div><span class="scr-badge">LIVE</span></div>
+          <div class="rep-kpis">
+            <div class="rep-kpi"><div class="k">Sales</div><div class="v" data-count="184200" data-prefix="Rs. ">Rs. 0</div></div>
+            <div class="rep-kpi"><div class="k">Orders</div><div class="v" data-count="312">0</div></div>
+            <div class="rep-kpi"><div class="k">Avg Ticket</div><div class="v" data-count="590" data-prefix="Rs. ">Rs. 0</div></div>
+            <div class="rep-kpi"><div class="k">Top Item</div><div class="v" style="font-size:13px;">Chicken Karahi</div></div>
+          </div>
+          <div class="rep-chart" id="repChart">
+            <div class="bar-wrap"><div class="bar" data-h="70"></div><div class="bar-lbl">Mon</div></div>
+            <div class="bar-wrap"><div class="bar" data-h="95"></div><div class="bar-lbl">Tue</div></div>
+            <div class="bar-wrap"><div class="bar" data-h="60"></div><div class="bar-lbl">Wed</div></div>
+            <div class="bar-wrap"><div class="bar" data-h="120"></div><div class="bar-lbl">Thu</div></div>
+            <div class="bar-wrap"><div class="bar" data-h="88"></div><div class="bar-lbl">Fri</div></div>
+            <div class="bar-wrap"><div class="bar" data-h="140"></div><div class="bar-lbl">Sat</div></div>
+            <div class="bar-wrap"><div class="bar" data-h="104"></div><div class="bar-lbl">Sun</div></div>
+          </div>
+          <div class="rep-list">
+            <div class="row"><span>1. Chicken Karahi</span><span>142 sold</span></div>
+            <div class="row"><span>2. Garlic Naan</span><span>388 sold</span></div>
+            <div class="row"><span>3. Mint Cooler</span><span>96 sold</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANT / RETAIL -->
+<section class="section-pad" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Everything Included</span><h2>What's under the hood, by business type.</h2><p>Restaurants and retail shops don't run the same way — the feature set adapts to which one you're switching on.</p></div>
+    <div class="split-toggle reveal">
+      <button class="toggle-btn active" onclick="showPanel('restaurant',this)">Restaurant Cloud POS</button>
+      <button class="toggle-btn" id="retail" onclick="showPanel('retail',this)">Retail POS</button>
+    </div>
+    <div class="feature-panel active" id="panel-restaurant">
+      <div class="feature-layout">
+        <div class="receipt"><div class="r-top"><div class="name">CiSePOS</div><div class="sub">Table 4 · Dine-in · #4821</div></div><hr><div class="r-line"><span>2x Chicken Karahi</span><span>1,600</span></div><div class="r-line"><span>1x Garlic Naan (x4)</span><span>320</span></div><div class="r-line"><span>Shift discount</span><span>-150</span></div><div class="r-line total"><span>Total</span><span>Rs. 1,770</span></div><div class="r-badge">SYNCED · KITCHEN + COUNTER</div></div>
+        <div><h3 style="font-size:24px;margin-bottom:16px;">Prepare your restaurant for the rush.</h3><p style="color:var(--ink-soft);font-size:15px;line-height:1.6;">Take control of your day-to-day procedures and give every table, every order, a strong backbone.</p><div class="check-grid"><div class="check-item"><span class="tick">✓</span>Offline functionality</div><div class="check-item"><span class="tick">✓</span>Tableside management</div><div class="check-item"><span class="tick">✓</span>Menu management</div><div class="check-item"><span class="tick">✓</span>Various ordering modes</div><div class="check-item"><span class="tick">✓</span>Deals & discounts</div><div class="check-item"><span class="tick">✓</span>Inventory tracking</div><div class="check-item"><span class="tick">✓</span>Schedule shifts</div></div></div>
+      </div>
+    </div>
+    <div class="feature-panel" id="panel-retail">
+      <div class="feature-layout">
+        <div class="receipt"><div class="r-top"><div class="name">CiSePOS</div><div class="sub">Retail · Karachi · #2093</div></div><hr><div class="r-line"><span>Kids sneakers, sz 4</span><span>3,200</span></div><div class="r-line"><span>Cotton socks (x3)</span><span>450</span></div><div class="r-line"><span>FBR sales tax</span><span>657</span></div><div class="r-line total"><span>Total</span><span>Rs. 4,307</span></div><div class="r-badge">STOCK UPDATED · 2 UNITS LEFT</div></div>
+        <div><h3 style="font-size:24px;margin-bottom:16px;">Sell more, worry less.</h3><p style="color:var(--ink-soft);font-size:15px;line-height:1.6;">A one-stop solution — detailed inventory and reporting for smoothly running businesses.</p><div class="check-grid"><div class="check-item"><span class="tick">✓</span>Descriptive reporting</div><div class="check-item"><span class="tick">✓</span>Powerful dashboard</div><div class="check-item"><span class="tick">✓</span>Quick checkouts</div><div class="check-item"><span class="tick">✓</span>Accurate data management</div><div class="check-item"><span class="tick">✓</span>Flexible payments</div><div class="check-item"><span class="tick">✓</span>Inventory management</div><div class="check-item"><span class="tick">✓</span>Discounts & offers</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="wrap" style="padding-bottom:20px;">
+  <div class="stat-strip reveal">
+    <div class="stat-item"><div class="num" data-count="500" data-suffix="+">0</div><div class="lbl">Businesses nationwide</div></div>
+    <div class="stat-item"><div class="num">14 days</div><div class="lbl">Free trial, no card</div></div>
+    <div class="stat-item"><div class="num" data-count="4">0</div><div class="lbl">Countries — PK, USA, UAE, MYS</div></div>
+    <div class="stat-item"><div class="num">99.9%</div><div class="lbl">Uptime SLA</div></div>
+  </div>
+</section>
+
+<!-- ========== COMPLEMENTARY FEATURES — REALISTIC DASHBOARD SCREENSHOTS ========== -->
+<section class="comp-features section-pad" id="complementary" style="padding-top:88px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Beyond the Basics</span>
+      <h2>Complementary features for your business needs.</h2>
+      <p>Three powerful modules that turn CiSePOS from a cash register into a complete business operating system.</p>
+    </div>
+
+    <div class="comp-grid">
+      <!-- FEATURE 1: Sales Dashboard -->
+      <div class="comp-row reveal">
+        <div class="comp-text">
+          <span class="comp-num">FEATURE 01</span>
+          <h3>Dashboard to monitor your business sales from anywhere</h3>
+          <p>Get a real-time bird's-eye view of every sale, every shift, every branch. Analyze menu performance, track daily targets, and spot trends — all from your phone or laptop.</p>
+          <div class="comp-actions">
+            <a href="#" class="btn btn-primary" onclick="event.preventDefault();openFormPanel()">Launch Demo</a>
+            <a href="#workflow" class="btn btn-outline">More Info</a>
+          </div>
+        </div>
+        <div class="dash-screen">
+          <div class="ds-bar"><span class="dsd"></span><span class="dsd"></span><span class="dsd"></span><span class="ds-title">Dashboard — Sales Overview</span></div>
+          <div class="ds-body">
+            <div class="ds-kpi-row">
+              <div class="ds-kpi"><div class="dk-label">Today's Sales</div><div class="dk-val"><span class="dk-green">Rs.</span> 184,200</div><div class="dk-change">▲ 12.4%</div></div>
+              <div class="ds-kpi"><div class="dk-label">Orders</div><div class="dk-val">312</div><div class="dk-change">▲ 8.2%</div></div>
+              <div class="ds-kpi"><div class="dk-label">Avg. Ticket</div><div class="dk-val"><span class="dk-green">Rs.</span> 590</div><div class="dk-change">▲ 3.8%</div></div>
+            </div>
+            <div class="ds-section-title">Weekly Revenue</div>
+            <div class="ds-chart-area">
+              <div class="ds-bar-chart">
+                <div class="dbc" style="height:50%;background:linear-gradient(180deg,rgba(31,214,196,0.8),rgba(18,163,152,0.4));" data-v="128K"></div>
+                <div class="dbc" style="height:68%;background:linear-gradient(180deg,rgba(31,214,196,0.8),rgba(18,163,152,0.4));" data-v="174K"></div>
+                <div class="dbc" style="height:42%;background:linear-gradient(180deg,rgba(31,214,196,0.8),rgba(18,163,152,0.4));" data-v="108K"></div>
+                <div class="dbc" style="height:85%;background:linear-gradient(180deg,rgba(31,214,196,0.9),rgba(18,163,152,0.5));" data-v="218K"></div>
+                <div class="dbc" style="height:62%;background:linear-gradient(180deg,rgba(31,214,196,0.8),rgba(18,163,152,0.4));" data-v="160K"></div>
+                <div class="dbc" style="height:95%;background:linear-gradient(180deg,var(--teal-bright),var(--teal));" data-v="244K"></div>
+                <div class="dbc" style="height:72%;background:linear-gradient(180deg,rgba(31,214,196,0.8),rgba(18,163,152,0.4));" data-v="184K"></div>
+              </div>
+              <div class="ds-bar-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            </div>
+            <div class="ds-section-title">Menu Performance</div>
+            <table class="ds-table">
+              <tr><th>Item</th><th>Sold</th><th>Revenue</th><th>Trend</th></tr>
+              <tr><td>Chicken Karahi</td><td>142</td><td>Rs. 113,600</td><td><div class="ds-bar-inline" style="width:85%;"></div></td></tr>
+              <tr><td>Garlic Naan</td><td>388</td><td>Rs. 31,040</td><td><div class="ds-bar-inline" style="width:55%;"></div></td></tr>
+              <tr><td>Mint Cooler</td><td>96</td><td>Rs. 21,120</td><td><div class="ds-bar-inline" style="width:35%;"></div></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE 2: Desk Management -->
+      <div class="comp-row reveal">
+        <div class="dash-screen">
+          <div class="ds-bar"><span class="dsd"></span><span class="dsd"></span><span class="dsd"></span><span class="ds-title">Floor Plan — Interactive Desk Management</span></div>
+          <div class="ds-body">
+            <div class="ds-legend">
+              <span><span class="dl-dot" style="background:var(--teal);"></span> Available</span>
+              <span><span class="dl-dot" style="background:var(--amber);"></span> Occupied</span>
+              <span><span class="dl-dot" style="background:var(--red);"></span> Reserved</span>
+            </div>
+            <div class="ds-floor">
+              <div class="ds-table-card free"><div class="dtc-name">T1</div><div class="dtc-info">4 seats</div><div class="dtc-status">Free</div></div>
+              <div class="ds-table-card occupied"><div class="dtc-name">T2</div><div class="dtc-info">2 guests · 24min</div><div class="dtc-status">Occupied</div></div>
+              <div class="ds-table-card free"><div class="dtc-name">T3</div><div class="dtc-info">6 seats</div><div class="dtc-status">Free</div></div>
+              <div class="ds-table-card reserved"><div class="dtc-name">T4</div><div class="dtc-info">8:00 PM</div><div class="dtc-status">Reserved</div></div>
+              <div class="ds-table-card free"><div class="dtc-name">T5</div><div class="dtc-info">2 seats</div><div class="dtc-status">Free</div></div>
+              <div class="ds-table-card occupied"><div class="dtc-name">T6</div><div class="dtc-info">4 guests · 42min</div><div class="dtc-status">Occupied</div></div>
+              <div class="ds-table-card free"><div class="dtc-name">T7</div><div class="dtc-info">4 seats</div><div class="dtc-status">Free</div></div>
+              <div class="ds-table-card occupied"><div class="dtc-name">T8</div><div class="dtc-info">6 guests · 15min</div><div class="dtc-status">Occupied</div></div>
+            </div>
+            <div class="ds-detail-card">
+              <div class="ddc-title">Table 2 — Details</div>
+              <div class="ddc-row"><span>Guests</span><span>2 people</span></div>
+              <div class="ddc-row"><span>Order</span><span>Rs. 2,400</span></div>
+              <div class="ddc-row"><span>Duration</span><span>24 minutes</span></div>
+              <div class="ddc-row"><span>Status</span><span style="color:var(--amber);font-weight:600;">Eating</span></div>
+              <div class="ddc-btns"><button class="ddc-btn primary">View Order</button><button class="ddc-btn secondary">Mark Available</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-text">
+          <span class="comp-num">FEATURE 02</span>
+          <h3>Easier and better Desk Management</h3>
+          <p>Visualize your entire floor plan on screen. Drag tables, assign waiters, track occupancy in real time, and turn tables faster. No more shouting across the dining hall.</p>
+          <div class="comp-actions">
+            <a href="#" class="btn btn-primary" onclick="event.preventDefault();openFormPanel()">Launch Demo</a>
+            <a href="#workflow" class="btn btn-outline">More Info</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE 3: Customer Recording -->
+      <div class="comp-row reveal">
+        <div class="comp-text">
+          <span class="comp-num">FEATURE 03</span>
+          <h3>More efficient customer recording and monitoring</h3>
+          <p>Build a living database of every customer. Track visit frequency, average spend, and preferences — then use that data to run targeted promotions that bring people back.</p>
+          <div class="comp-actions">
+            <a href="#" class="btn btn-primary" onclick="event.preventDefault();openFormPanel()">Launch Demo</a>
+            <a href="#workflow" class="btn btn-outline">More Info</a>
+          </div>
+        </div>
+        <div class="dash-screen">
+          <div class="ds-bar"><span class="dsd"></span><span class="dsd"></span><span class="dsd"></span><span class="ds-title">Customers — Recording & Monitoring</span></div>
+          <div class="ds-body">
+            <div class="ds-search"><span class="ds-search-icon">🔍</span><span>Search by name, phone, or email...</span></div>
+            <div class="ds-cust-list">
+              <div class="ds-cust">
+                <div class="dc-avatar" style="background:linear-gradient(135deg,#12A398,#0E2A38);">AK</div>
+                <div class="dc-info"><div class="dc-name">Ahmed Khan <span class="dc-vip">VIP</span></div><div class="dc-sub">Last visit: Today · Dine-in</div></div>
+                <div class="dc-stats"><div class="dc-visits">12x</div><div class="dc-spend">Rs. 48,200</div></div>
+              </div>
+              <div class="ds-cust">
+                <div class="dc-avatar" style="background:linear-gradient(135deg,#F2A93B,#C47F1A);">SA</div>
+                <div class="dc-info"><div class="dc-name">Sara Ali</div><div class="dc-sub">Last visit: 2 days ago · Takeaway</div></div>
+                <div class="dc-stats"><div class="dc-visits">8x</div><div class="dc-spend">Rs. 22,400</div></div>
+              </div>
+              <div class="ds-cust">
+                <div class="dc-avatar" style="background:linear-gradient(135deg,#C43C3C,#8B1A1A);">UR</div>
+                <div class="dc-info"><div class="dc-name">Usman Raza</div><div class="dc-sub">Last visit: Yesterday · Dine-in</div></div>
+                <div class="dc-stats"><div class="dc-visits">5x</div><div class="dc-spend">Rs. 15,800</div></div>
+              </div>
+              <div class="ds-cust">
+                <div class="dc-avatar" style="background:linear-gradient(135deg,#6366F1,#4338CA);">FN <span class="dc-vip" style="margin-left:0;font-size:7px;padding:1px 5px;">VIP</span></div>
+                <div class="dc-info"><div class="dc-name">Fatima Noor</div><div class="dc-sub">Last visit: Today · Dine-in</div></div>
+                <div class="dc-stats"><div class="dc-visits">15x</div><div class="dc-spend">Rs. 62,100</div></div>
+              </div>
+              <div class="ds-cust">
+                <div class="dc-avatar" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);">HK</div>
+                <div class="dc-info"><div class="dc-name">Hassan Karim</div><div class="dc-sub">Last visit: 5 days ago · Delivery</div></div>
+                <div class="dc-stats"><div class="dc-visits">3x</div><div class="dc-spend">Rs. 8,400</div></div>
+              </div>
+            </div>
+            <div class="ds-cust-footer"><span>Showing 5 of 4,892 customers</span><span class="dc-total">Total: Rs. 1.24M</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="section-pad" id="integrations">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Plays Well with Others</span><h2>Integrations that keep you connected.</h2><p>CiSePOS talks to your accounting software, payment gateways, and the FBR.</p></div>
+    <div class="integ-layout reveal">
+      <div class="integ-list">
+        <div class="integ-row" onclick="toggleInteg(this)"><span class="name"><span class="dot"></span>FBR Integration</span><span class="plus">+</span></div>
+        <div class="integ-detail">Real-time tax invoice generation with FBR-compliant receipts. Automatic sync with IRIS for seamless filing.</div>
+        <div class="integ-row" onclick="toggleInteg(this)"><span class="name"><span class="dot"></span>QuickBooks</span><span class="plus">+</span></div>
+        <div class="integ-detail">Sync daily sales, expenses, and payments directly into QuickBooks. Clean data, zero effort.</div>
+        <div class="integ-row" onclick="toggleInteg(this)"><span class="name"><span class="dot"></span>JazzCash & EasyPaisa</span><span class="plus">+</span></div>
+        <div class="integ-detail">Accept digital payments at the counter. Transactions logged automatically against the order.</div>
+        <div class="integ-row" onclick="toggleInteg(this)"><span class="name"><span class="dot"></span>Accounting Exports</span><span class="plus">+</span></div>
+        <div class="integ-detail">Export to CSV, Excel, or popular Pakistani accounting software. Map once, run forever.</div>
+      </div>
+      <div class="integ-visual">
+        <div class="card card1"><div class="k">Today's Revenue</div><div class="v">Rs. 184,200</div></div>
+        <div class="card card2"><div class="k">FBR Invoices Filed</div><div class="v">48</div></div>
+        <div class="fbr-tag">● FBR Synced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="wrap" style="padding-bottom:88px;">
+  <div class="cta-banner reveal">
+    <h2>Still running on paper?</h2>
+    <p>Every day without a POS is revenue you can't track, stock you can't count, and growth you can't measure.</p>
+    <a href="#" class="btn btn-primary" style="position:relative;" onclick="event.preventDefault();openFormPanel()">Start Your Free Trial</a>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="wrap" style="padding-bottom:88px;">
+  <div class="testi reveal">
+    <div class="quote-mark">"</div>
+    <div>
+      <p>We switched from a manual cash register to CiSePOS in one afternoon. Within a week, we could see exactly which items were profitable and which were just taking up kitchen time. The FBR integration alone saves us three hours a month.</p>
+      <div class="who"><b>Ahmed R.</b> — Owner, BBQ Tonight Branch, Lahore</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad" id="faq" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Common Questions</span><h2>Frequently asked questions.</h2></div>
+    <div class="reveal">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Does CiSePOS work without the internet?<span class="ic">+</span></div><div class="faq-a">Yes. CiSePOS stores all transactions locally and syncs automatically when connectivity returns.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does setup take?<span class="ic">+</span></div><div class="faq-a">Most businesses are fully operational within 4–8 hours. Our onboarding team handles everything on day one.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is FBR integration really automatic?<span class="ic">+</span></div><div class="faq-a">Completely. Every invoice is generated with a valid FBR token in real time.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What hardware do I need?<span class="ic">+</span></div><div class="faq-a">CiSePOS runs on any Windows PC, Android tablet, or iPad. Receipt printer and barcode scanner recommended.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can I try it before committing?<span class="ic">+</span></div><div class="faq-a">Absolutely. 14-day free trial with all features — no credit card, no obligation.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FBR STRIP -->
+<section class="wrap" style="padding:40px 28px 88px;">
+  <div class="fbr-strip reveal">
+    <div class="left"><div class="fbr-icon">FBR</div><div><div style="font-weight:700;font-size:16px;">FBR-Compliant Invoicing</div><div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">Every sale auto-generates a valid tax invoice.</div></div></div>
+    <a href="#" class="btn btn-dark" style="padding:10px 20px;font-size:14px;" onclick="event.preventDefault();openFormPanel()">Learn More</a>
+  </div>
+</section>
+
+<!-- ========== READY TO TRANSFORM — FULL ADMIN DASHBOARD ========== -->
+<section id="readySection" class="ready-section">
+  <div class="ready-outer">
+    <div class="ready-inner reveal">
+      <!-- LEFT: Text + Buttons Only -->
+      <div class="ready-left">
+        <span class="eyebrow" style="background:rgba(31,214,196,0.12);border-color:rgba(31,214,196,0.3);">Get Started Today</span>
+        <h2>Ready to Transform Your Business?</h2>
+        <p>Empower your business with intelligent tools that improve efficiency, enhance customer experience, and support sustainable growth.</p>
+        <div class="ready-btns">
+          <a href="#" class="btn btn-primary" onclick="event.preventDefault();openFormPanel()">Start Free Trial</a>
+          <a href="#" class="btn btn-ghost" onclick="event.preventDefault();openFormPanel()">Book a Demo</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Complete Admin Dashboard Screen -->
+      <div class="ready-dashboard-wrap">
+        <div class="rd-topbar">
+          <div class="rt-search">🔍 Search orders, customers, products...</div>
+          <div class="rt-icon">🔔<span class="notif-dot"></span></div>
+          <div class="rt-icon">⚙</div>
+          <div class="rt-avatar">A</div>
+        </div>
+        <div class="rd-main">
+          <div class="rd-sidebar">
+            <div class="rs-item active"><span class="rs-icon">📊</span><span>Dashboard</span></div>
+            <div class="rs-item"><span class="rs-icon">📋</span><span>Orders</span></div>
+            <div class="rs-item"><span class="rs-icon">👥</span><span>Customers</span></div>
+            <div class="rs-item"><span class="rs-icon">📦</span><span>Inventory</span></div>
+            <div class="rs-item"><span class="rs-icon">🍽</span><span>Menu</span></div>
+            <div class="rs-item"><span class="rs-icon">📈</span><span>Reports</span></div>
+            <div class="rs-item"><span class="rs-icon">⚙️</span><span>Settings</span></div>
+          </div>
+          <div class="rd-content">
+            <div class="rd-kpi-row">
+              <div class="rd-kpi-card"><div class="rkc-accent"></div><div class="rkc-label">Customers</div><div class="rkc-val">4,892</div><div class="rkc-change">▲ 124 this week</div></div>
+              <div class="rd-kpi-card"><div class="rkc-accent"></div><div class="rkc-label">Orders Today</div><div class="rkc-val">48</div><div class="rkc-change">▲ 6 vs yesterday</div></div>
+              <div class="rd-kpi-card"><div class="rkc-accent"></div><div class="rkc-label">Revenue</div><div class="rkc-val"><span class="rkc-green">Rs.</span> 24,500</div><div class="rkc-change">▲ 14.2%</div></div>
+              <div class="rd-kpi-card"><div class="rkc-accent"></div><div class="rkc-label">Growth</div><div class="rkc-val" style="color:var(--teal);">54%</div><div class="rkc-change">▲ 8.1% MoM</div></div>
+            </div>
+            <div class="rd-charts-row">
+              <div class="rd-chart-card">
+                <div class="rcc-title">Revenue This Week <span class="rcc-badge">LIVE</span></div>
+                <div class="rd-bar-chart">
+                  <div class="rbc-col"><div class="rbc-val">18K</div><div class="rbc-bar" style="height:52%;"></div><div class="rbc-lbl">Mon</div></div>
+                  <div class="rbc-col"><div class="rbc-val">24K</div><div class="rbc-bar" style="height:69%;"></div><div class="rbc-lbl">Tue</div></div>
+                  <div class="rbc-col"><div class="rbc-val">15K</div><div class="rbc-bar" style="height:43%;"></div><div class="rbc-lbl">Wed</div></div>
+                  <div class="rbc-col"><div class="rbc-val">31K</div><div class="rbc-bar" style="height:89%;"></div><div class="rbc-lbl">Thu</div></div>
+                  <div class="rbc-col"><div class="rbc-val">22K</div><div class="rbc-bar" style="height:63%;"></div><div class="rbc-lbl">Fri</div></div>
+                  <div class="rbc-col"><div class="rbc-val">35K</div><div class="rbc-bar" style="height:100%;"></div><div class="rbc-lbl">Sat</div></div>
+                  <div class="rbc-col"><div class="rbc-val">27K</div><div class="rbc-bar" style="height:77%;"></div><div class="rbc-lbl">Sun</div></div>
+                </div>
+              </div>
+              <div class="rd-chart-card">
+                <div class="rcc-title">Order Type</div>
+                <div class="rd-donut-wrap">
+                  <div class="rd-donut"></div>
+                  <div class="rd-donut-legend">
+                    <div class="rdl-item"><span class="rdl-dot" style="background:var(--teal);"></span> Dine-in — 54%</div>
+                    <div class="rdl-item"><span class="rdl-dot" style="background:var(--paper-line);"></span> Takeaway — 30%</div>
+                    <div class="rdl-item"><span class="rdl-dot" style="background:var(--amber);"></span> Delivery — 16%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rd-orders-card">
+              <div class="rcc-title">Recent Orders</div>
+              <div class="rd-order-row"><span class="ror-id">#4821</span><span class="ror-type">Table 4 · Dine-in</span><span class="ror-amount">Rs. 2,052</span><span class="ror-status done">✓ Paid</span></div>
+              <div class="rd-order-row"><span class="ror-id">#4820</span><span class="ror-type">Takeaway #55</span><span class="ror-amount">Rs. 850</span><span class="ror-status done">✓ Paid</span></div>
+              <div class="rd-order-row"><span class="ror-id">#4819</span><span class="ror-type">Table 7 · Dine-in</span><span class="ror-amount">Rs. 3,200</span><span class="ror-status done">✓ Paid</span></div>
+              <div class="rd-order-row"><span class="ror-id">#4818</span><span class="ror-type">Table 2 · Dine-in</span><span class="ror-amount">Rs. 1,450</span><span class="ror-status pending">⏳ Pending</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="logo"><span class="mark"></span>CiSePOS</div><p>Point of sale software built for Pakistani businesses. Restaurant, retail, bakery — one system, every sale.</p></div>
+      <div class="foot-col"><h4>Product</h4><a href="#workflow">Workflow</a><a href="#features">Restaurant POS</a><a href="#features">Retail POS</a><a href="#complementary">Features</a><a href="#integrations">Integrations</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Contact</a></div>
+      <div class="foot-col"><h4>Support</h4><a href="#faq">FAQ</a><a href="#">Documentation</a><a href="#">System Status</a><a href="#" onclick="event.preventDefault();openFormPanel()">Request Demo</a></div>
+    </div>
+    <div class="wordmark">CiSePOS</div>
+    <div class="foot-bottom"><span>© 2025 CiSePOS. All rights reserved.</span><span>Made with focus in Karachi, Pakistan</span></div>
+  </div>
+</footer>
+
+<script>
+// HAMBURGER
+const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('open');mobileMenu.classList.toggle('open');document.body.style.overflow=mobileMenu.classList.contains('open')?'hidden':'';});
+function closeMobile(){hamburger.classList.remove('open');mobileMenu.classList.remove('open');document.body.style.overflow='';}
+
+// VIDEO
+function openVideo(e){e.preventDefault();const m=document.getElementById('videoModal');m.style.display='flex';requestAnimationFrame(()=>m.classList.add('open'));}
+function closeVideo(){const m=document.getElementById('videoModal');m.classList.remove('open');setTimeout(()=>m.style.display='none',250);}
+document.getElementById('videoModal').addEventListener('click',function(e){if(e.target===this)closeVideo();});
+
+// TOAST
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
+
+// FLOW TABS
+const urls={order:'app.cisepos.com/orders/table-4',kitchen:'app.cisepos.com/kitchen-display',payment:'app.cisepos.com/checkout/table-4',inventory:'app.cisepos.com/inventory/main-branch',reports:'app.cisepos.com/reports/today'};
+function showFlow(id,el){document.querySelectorAll('.flow-panel').forEach(p=>p.classList.remove('active'));document.getElementById('flow-'+id).classList.add('active');document.querySelectorAll('.flow-tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('deviceUrl').textContent=urls[id]||'';if(id==='reports')setTimeout(animateBars,100);}
+
+// SPLIT PANELS
+function showPanel(id,el){document.querySelectorAll('.feature-panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+
+// ORDER
+let naanQty=4;
+function changeQty(d){naanQty=Math.max(1,naanQty+d);document.getElementById('naanQty').textContent=naanQty;document.getElementById('naanSub').textContent=naanQty*80;document.getElementById('cartTotal').textContent=1600+naanQty*80-150;}
+function addToCart(el){showToast('Added: '+el.querySelector('.nm').textContent);}
+
+// KDS
+function moveTicket(el,col){const ticket=el.closest('.kds-ticket');const target=col==='preparing'?document.getElementById('kdsPreparing'):document.getElementById('kdsReady');target.appendChild(ticket);if(col==='preparing')ticket.classList.remove('warn');el.textContent=col==='preparing'?'Mark ready':'Served';el.onclick=col==='preparing'?function(){moveTicket(this,'ready');}:function(){ticket.remove();showToast('Served');};showToast(col==='preparing'?'Moved to Preparing':'Marked as Ready');}
+
+// PAYMENT
+function selectPay(el){document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('on'));el.classList.add('on');}
+
+// REPORT BARS
+function animateBars(){document.querySelectorAll('#repChart .bar').forEach(b=>{b.style.height=b.dataset.h+'%';});}
+
+// INTEGRATIONS
+function toggleInteg(el){el.classList.toggle('open');const d=el.nextElementSibling;if(d&&d.classList.contains('integ-detail'))d.classList.toggle('open');}
+
+// FAQ
+function toggleFaq(el){const wasOpen=el.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)el.classList.add('open');}
+
+// FORM PANEL
+function openFormPanel(){document.getElementById('formOverlay').classList.add('open');document.getElementById('formPanel').classList.add('open');document.body.style.overflow='hidden';}
+function closeFormPanel(){document.getElementById('formOverlay').classList.remove('open');document.getElementById('formPanel').classList.remove('open');document.body.style.overflow='';}
+function handleFormSubmit(e){e.preventDefault();const form=document.getElementById('demoForm');const data=Object.fromEntries(new FormData(form));if(!data.firstName||!data.email||!data.phone||!data.businessType){showToast('Please fill all required fields');return;}console.log('Form submitted:',data);document.getElementById('formBody').style.display='none';document.getElementById('formFooter').style.display='none';document.getElementById('formSuccess').classList.add('show');showToast('Request submitted successfully!');}
+function resetForm(){const form=document.getElementById('demoForm');form.reset();document.getElementById('formBody').style.display='block';document.getElementById('formFooter').style.display='flex';document.getElementById('formSuccess').classList.remove('show');}
+
+// SCROLL REVEAL
+const revealObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+// COUNT-UP
+const countObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting&&!entry.target.dataset.counted){entry.target.dataset.counted='true';const target=parseInt(entry.target.dataset.count);if(!target)return;const prefix=entry.target.dataset.prefix||'';const suffix=entry.target.dataset.suffix||'';let current=0;const step=Math.ceil(target/60);const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer);}entry.target.textContent=prefix+current.toLocaleString()+suffix;},25);}});},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>countObserver.observe(el));
+
+// ANIMATE BARS ON LOAD
+setTimeout(animateBars,800);
+</script>
+</body>
+</html>
